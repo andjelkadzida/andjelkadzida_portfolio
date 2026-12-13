@@ -54,13 +54,13 @@ public/                      The published site
 
 ## Common changes
 
-| To change | Edit |
-| --- | --- |
-| Page text, projects, links | `public/index.html` |
-| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js` |
-| Add a terminal command | `public/js/features/terminal/commands.js` |
-| Add a chess puzzle | `public/js/features/chess/puzzles.js` |
-| Colours or add a theme | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
+| To change                                                   | Edit                                                                                                                                                       |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page text, projects, links                                  | `public/index.html`                                                                                                                                        |
+| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js`                                                                                                                              |
+| Add a terminal command                                      | `public/js/features/terminal/commands.js`                                                                                                                  |
+| Add a chess puzzle                                          | `public/js/features/chess/puzzles.js`                                                                                                                      |
+| Colours or add a theme                                      | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
 
 ## Running locally
 
@@ -77,7 +77,7 @@ Then open http://localhost:8000.
 Deployment is automatic. The repository is connected to Cloudflare Workers
 Builds, which reads `wrangler.jsonc`:
 
-- **Push or merge to `main`** deploys to production at https://andjelkadzida.dev
+- **Push or merge to `master`** deploys to production at https://andjelkadzida.dev
   (and the `*.workers.dev` address).
 - **Any other branch or pull request** gets a preview build, and Cloudflare
   comments the result on the pull request.
