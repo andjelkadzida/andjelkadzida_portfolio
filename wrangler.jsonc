@@ -1,6 +1,5 @@
 {
-  // Cloudflare Workers configuration. Cloudflare's GitHub integration reads this
-  // on every push: pushes to main deploy to production, other branches get a preview.
+  // Cloudflare Workers configuration used by Wrangler deployments.
   "name": "andjelkadzida-portfolio",
   "compatibility_date": "2026-11-01",
 
@@ -18,7 +17,6 @@
   "workers_dev": true,
   "preview_urls": true,
 
-  // Required by `wrangler preview`, which Cloudflare runs for branches and pull requests.
-  // Empty means previews use the same settings as production.
+  // Empty means preview deployments use the same settings as production.
   "previews": {}
 }
