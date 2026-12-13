@@ -98,13 +98,11 @@ advanced CodeQL workflow cannot upload results at the same time.
 
 ## Deployment
 
-Deployment is automatic. The repository is connected to Cloudflare Workers
-Builds, which reads `wrangler.jsonc`:
+The `cloudflare-workers-and-pages` GitHub Actions workflow runs `npx wrangler
+deploy` on pushes to `master` and can also be started manually. Configure the
+repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for
+authentication. Production is served at https://andjelkadzida.dev and the
+`*.workers.dev` address.
 
-- **Push or merge to `master`** deploys to production at https://andjelkadzida.dev
-  (and the `*.workers.dev` address).
-- **Any other branch or pull request** gets a preview build, and Cloudflare
-  comments the result on the pull request.
-
-There is nothing to run by hand. To change the domain or the published folder,
-edit `wrangler.jsonc`.
+Disable Cloudflare Workers Builds for this project to avoid duplicate
+deployments. To change the domain or the published folder, edit `wrangler.jsonc`.
