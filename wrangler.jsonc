@@ -16,5 +16,9 @@
 
   // Keep the *.workers.dev address and per-branch preview URLs available too.
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+
+  // Required by `wrangler preview`, which Cloudflare runs for branches and pull requests.
+  // Empty means previews use the same settings as production.
+  "previews": {}
 }
