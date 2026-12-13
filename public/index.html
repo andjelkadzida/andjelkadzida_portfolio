@@ -88,9 +88,11 @@
       <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
       <form class="terminal__form" data-terminal-form>
         <span class="terminal__prompt accent" aria-hidden="true">$</span>
-        <input class="terminal__input" type="text" aria-label="Command" placeholder="Type help and press Enter" autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
+        <input class="terminal__input" type="text" aria-label="Command" aria-describedby="terminal-help terminal-suggestions" placeholder="Type help and press Enter" autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
         <button type="submit" class="chip">Run</button>
       </form>
+      <p id="terminal-help" class="terminal__help">Up/Down: history · Tab: complete a unique command</p>
+      <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
       <div class="terminal__shortcuts">
         <span class="muted small">Or tap:</span>
         <button type="button" class="chip" data-command="whoami">whoami</button>
@@ -102,7 +104,7 @@
       </div>
     </section>
 
-    <section id="projects" class="pane col-8">
+    <section id="projects" class="pane col-8" tabindex="-1">
       <h2 class="pane__title">Projects [3]</h2>
       <p class="projects__intro">Things I made in my own time.</p>
 
@@ -161,14 +163,13 @@
       </dl>
       <div class="pane__footer">
         <a class="link link--arrow" href="https://www.salesforce.com/trailblazer/adzida12">Trailhead profile</a>
-        <a class="link link--arrow" href="https://github.com/andjelkadzida">GitHub profile</a>
       </div>
     </section>
 
-    <section id="about" class="pane col-7">
+    <section id="about" class="pane col-7" tabindex="-1">
       <h2 class="pane__title">About</h2>
       <p class="about__lead">I like software that is clean underneath and obvious on top. I started as a full-stack engineer and moved to Salesforce, so I still think in architecture and tests first.</p>
-      <p class="about__aside">When I'm not at a keyboard: chess, amateur photography, reading and writing, and anything with four legs.</p>
+      <p class="about__aside">When I'm not at a keyboard: chess, amateur photography, reading and writing, and animals.</p>
       <div class="about__label">Curious about</div>
       <ul class="tags">
         <li class="tag">Digital forensics</li>
@@ -180,6 +181,16 @@
 
     <section id="chess" class="pane col-5" data-chess>
       <h2 class="pane__title" data-chess-title>Chess</h2>
+      <div class="chess__toolbar">
+        <span class="chess__eyebrow"><span class="accent">$</span> mate --in=1</span>
+        <label class="chess__difficulty" for="chess-difficulty">Difficulty
+          <select id="chess-difficulty" class="chess__select" data-chess-difficulty>
+            <option value="all">All puzzles</option>
+            <option value="easy">Easy</option>
+            <option value="challenge">Challenge</option>
+          </select>
+        </label>
+      </div>
       <p class="chess__message" aria-live="polite" data-chess-message></p>
       <div class="chess__board" data-chess-board></div>
       <div class="chess__footer">
@@ -191,10 +202,10 @@
       </div>
     </section>
 
-    <section id="contact" class="pane pane--feature col-12">
+    <section id="contact" class="pane pane--feature col-12" tabindex="-1">
       <h2 class="pane__title">Contact</h2>
       <div class="prompt"><span class="accent">$</span> echo "Say hi"</div>
-      <div class="display contact__headline">Say hi<span class="accent">.</span></div>
+      <div class="display contact__headline">Reach out<span class="accent">.</span></div>
       <div class="contact__rows">
         <div class="contact__row">
           <span class="contact__label">Email</span>
@@ -213,6 +224,7 @@
   <footer class="site-footer">
     <span class="site-footer__mode">NORMAL</span>
     <span>andjelkadzida.dev</span>
+    <span>Keyboard: Alt+Shift+P projects · A about · C contact · T terminal</span>
     <span class="site-footer__copyright">© 2026 Anđelka Džida</span>
   </footer>
 

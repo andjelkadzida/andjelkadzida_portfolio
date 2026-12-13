@@ -24,6 +24,7 @@ public/                      The published site
     utils/dom.js             DOM and media-query helpers
     features/
       scroll.js              Lenis smooth scrolling, respecting reduced motion
+      keyboard-shortcuts.js  Keyboard navigation between sections and the terminal
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
       terminal/              Terminal (view), CommandRegistry, commands
@@ -75,6 +76,15 @@ Then open http://localhost:8000.
 
 Smooth scrolling uses a pinned Lenis release from unpkg; if it is unavailable,
 the site falls back to native scrolling. Reduced-motion preferences disable Lenis.
+
+The terminal suggests commands as you type; Tab completes a unique match and
+Up/Down browse this session's command history. Use Alt+Shift+P, A, C or T to
+jump to Projects, About, Contact or the terminal, respectively. Shortcuts do
+not run while editing a form field.
+
+Chess puzzles can be filtered by difficulty. Each is mate in one; select the
+destination square to see an explanation. Solved counts last for the session
+and follow the selected filter.
 
 ## Code scanning
 
