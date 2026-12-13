@@ -1,0 +1,71 @@
+/* Page shell, grid and the header and footer bars. */
+
+.page {
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 20px;
+  box-sizing: content-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.col-12 { grid-column: span 12; }
+.col-8 { grid-column: span 8; }
+.col-7 { grid-column: span 7; }
+.col-5 { grid-column: span 5; }
+.col-4 { grid-column: span 4; }
+
+@media (max-width: 900px) {
+  .grid > * { grid-column: 1 / -1; }
+}
+
+.site-header {
+  padding: 10px 0 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 28px;
+  font-size: 14px;
+}
+
+.site-header__brand {
+  font-weight: 700;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+
+.site-header .link {
+  font-size: 14px;
+}
+
+.site-footer {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.site-footer__mode {
+  background: var(--acc);
+  color: var(--bg);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 3px;
+}
+
+.site-footer__copyright {
+  margin-left: auto;
+}

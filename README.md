@@ -1,9 +1,77 @@
 # andjelkadzida.dev
 
-Personal website of Anđelka Džida. One static `index.html`, no build step.
+Personal website of Anđelka Džida. Plain HTML, CSS and JavaScript modules: no
+framework, no build step. Whatever is in this folder is what gets served.
 
-## Deploy with GitHub Pages
+## Structure
 
-1. Push these files to the `main` branch.
-2. In the repository, open **Settings → Pages**, set **Source** to "Deploy from a branch", and choose `main` and `/ (root)`.
-3. The `CNAME` file sets the custom domain to `andjelkadzida.dev`.
+```
+index.html                 Page content and structure only
+favicon.svg
+css/
+  base.css                 Design tokens, the three themes, element defaults
+  layout.css               Page shell, grid, header and footer
+  components.css           Reusable components, then one block per pane
+js/
+  main.js                  Composition root: creates and wires everything
+  theme-boot.js            Tiny blocking script that sets the theme before first paint
+  config/content.js        Text and links used by the interactive features
+  core/
+    EventBus.js            Singleton publish/subscribe hub
+    SafeStorage.js         Singleton localStorage wrapper that never throws
+  utils/dom.js             DOM and media-query helpers
+  features/
+    theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
+    hero/                  Greeting by time of day, Typewriter
+    terminal/              Terminal (view), CommandRegistry, commands
+    chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data)
+    contact/               CopyButton
+```
+
+## Design notes
+
+- **Separation of concerns.** HTML holds content, CSS holds presentation, JS
+  holds behaviour. There are no inline styles or inline scripts. JavaScript
+  finds its elements through `data-*` hooks, so class names can change without
+  breaking behaviour.
+- **Singletons, used sparingly.** `EventBus`, `SafeStorage` and `ThemeManager`
+  each represent one shared thing (the message hub, browser storage, the
+  active theme), so each exposes `getInstance()` and refuses a second `new`.
+  Everything else is an ordinary class.
+- **Dependency injection.** Only `main.js` calls `getInstance()`. Features
+  receive their collaborators as constructor arguments, which keeps them
+  testable and free of hidden globals.
+- **Single responsibility.** State and rules are separate from rendering:
+  `ChessGame` vs `ChessBoardView`, `ThemeManager` vs `ThemeSwitcher`,
+  `CommandRegistry`/`commands` vs `Terminal`.
+- **Open/closed.** A new terminal command is one `registry.register({...})`
+  call in `commands.js`; `Terminal` itself does not change. `help` builds its
+  list from the registry.
+- **Observer.** State owners emit events (`theme:changed`, `chess:changed`) on
+  the bus and views re-render in response.
+
+## Common changes
+
+| To change | Edit |
+| --- | --- |
+| Page text, projects, links | `index.html` |
+| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `js/config/content.js` |
+| Add a terminal command | `js/features/terminal/commands.js` |
+| Add a chess puzzle | `js/features/chess/puzzles.js` |
+| Colours or add a theme | `css/base.css`, plus the theme list in `js/features/theme/ThemeManager.js`, `js/theme-boot.js` and the buttons in `index.html` |
+
+## Running locally
+
+ES modules do not load from `file://`, so serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deployment
+
+The repository is connected to Cloudflare, which redeploys on every push to
+`main`. `CNAME` and `.nojekyll` are only used by GitHub Pages and are harmless
+elsewhere.
