@@ -1,31 +1,33 @@
 # andjelkadzida.dev
 
 Personal website of Anđelka Džida. Plain HTML, CSS and JavaScript modules: no
-framework, no build step. Whatever is in this folder is what gets served.
+framework, no build step. Whatever is in `public/` is what gets served.
 
 ## Structure
 
 ```
-index.html                 Page content and structure only
-favicon.svg
-css/
-  base.css                 Design tokens, the three themes, element defaults
-  layout.css               Page shell, grid, header and footer
-  components.css           Reusable components, then one block per pane
-js/
-  main.js                  Composition root: creates and wires everything
-  theme-boot.js            Tiny blocking script that sets the theme before first paint
-  config/content.js        Text and links used by the interactive features
-  core/
-    EventBus.js            Singleton publish/subscribe hub
-    SafeStorage.js         Singleton localStorage wrapper that never throws
-  utils/dom.js             DOM and media-query helpers
-  features/
-    theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
-    hero/                  Greeting by time of day, Typewriter
-    terminal/              Terminal (view), CommandRegistry, commands
-    chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data)
-    contact/               CopyButton
+wrangler.jsonc               Cloudflare deployment settings
+public/                      The published site
+  index.html                 Page content and structure only
+  favicon.svg
+  css/
+    base.css                 Design tokens, the three themes, element defaults
+    layout.css               Page shell, grid, header and footer
+    components.css           Reusable components, then one block per pane
+  js/
+    main.js                  Composition root: creates and wires everything
+    theme-boot.js            Tiny blocking script that sets the theme before first paint
+    config/content.js        Text and links used by the interactive features
+    core/
+      EventBus.js            Singleton publish/subscribe hub
+      SafeStorage.js         Singleton localStorage wrapper that never throws
+    utils/dom.js             DOM and media-query helpers
+    features/
+      theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
+      hero/                  Greeting by time of day, Typewriter
+      terminal/              Terminal (view), CommandRegistry, commands
+      chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data)
+      contact/               CopyButton
 ```
 
 ## Design notes
@@ -54,24 +56,31 @@ js/
 
 | To change | Edit |
 | --- | --- |
-| Page text, projects, links | `index.html` |
-| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `js/config/content.js` |
-| Add a terminal command | `js/features/terminal/commands.js` |
-| Add a chess puzzle | `js/features/chess/puzzles.js` |
-| Colours or add a theme | `css/base.css`, plus the theme list in `js/features/theme/ThemeManager.js`, `js/theme-boot.js` and the buttons in `index.html` |
+| Page text, projects, links | `public/index.html` |
+| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js` |
+| Add a terminal command | `public/js/features/terminal/commands.js` |
+| Add a chess puzzle | `public/js/features/chess/puzzles.js` |
+| Colours or add a theme | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
 
 ## Running locally
 
 ES modules do not load from `file://`, so serve the folder:
 
 ```
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory public
 ```
 
 Then open http://localhost:8000.
 
 ## Deployment
 
-The repository is connected to Cloudflare, which redeploys on every push to
-`main`. `CNAME` and `.nojekyll` are only used by GitHub Pages and are harmless
-elsewhere.
+Deployment is automatic. The repository is connected to Cloudflare Workers
+Builds, which reads `wrangler.jsonc`:
+
+- **Push or merge to `main`** deploys to production at https://andjelkadzida.dev
+  (and the `*.workers.dev` address).
+- **Any other branch or pull request** gets a preview build, and Cloudflare
+  comments the result on the pull request.
+
+There is nothing to run by hand. To change the domain or the published folder,
+edit `wrangler.jsonc`.

@@ -1,0 +1,20 @@
+{
+  // Cloudflare Workers configuration. Cloudflare's GitHub integration reads this
+  // on every push: pushes to main deploy to production, other branches get a preview.
+  "name": "andjelkadzida-portfolio",
+  "compatibility_date": "2026-11-01",
+
+  // Static site: everything in public/ is served as it is. Nothing else is published.
+  "assets": {
+    "directory": "./public"
+  },
+
+  // Production address. The domain must be an active zone in the same Cloudflare account.
+  "routes": [
+    { "pattern": "andjelkadzida.dev", "custom_domain": true }
+  ],
+
+  // Keep the *.workers.dev address and per-branch preview URLs available too.
+  "workers_dev": true,
+  "preview_urls": true
+}
