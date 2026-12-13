@@ -88,11 +88,11 @@ and follow the selected filter.
 
 ## Code scanning
 
-CodeQL scans JavaScript and GitHub Actions workflows on pushes and pull requests
-to `master`, weekly, and when manually run from GitHub Actions. Results appear
-under the repository's Security tab after a successful run. GitHub Actions and
-code scanning must be enabled; if CodeQL default setup is active, switch it to
-advanced setup before using this workflow.
+CodeQL default setup scans JavaScript on pushes and pull requests to `master`
+and on a weekly schedule. Results appear under the repository's Security tab.
+To scan GitHub Actions workflows, select that language in the repository's
+CodeQL default setup when configuring workflow scanning. Default setup and an
+advanced CodeQL workflow cannot upload results at the same time.
 
 ## Deployment
 
