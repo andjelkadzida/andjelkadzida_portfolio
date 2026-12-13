@@ -29,10 +29,17 @@ export class ChessBoardView {
 
     this.#hintButton.addEventListener('click', () => game.showHint());
     container.querySelector('[data-chess-next]').addEventListener('click', () => game.next());
+    container.querySelector('[data-chess-difficulty]').addEventListener('change', (event) => {
+      game.setDifficulty(event.target.value);
+    });
     // One listener for all 64 squares.
     this.#board.addEventListener('click', (event) => {
       const square = event.target.closest('[data-square]');
-      if (square) game.select(Number(square.dataset.square));
+      if (square) {
+        const index = Number(square.dataset.square);
+        game.select(index);
+        this.#board.querySelector(`[data-square="${index}"]`).focus({ preventScroll: true });
+      }
     });
 
     bus.on(EVENTS.CHESS_CHANGED, () => this.render());
@@ -47,7 +54,7 @@ export class ChessBoardView {
     this.#board.replaceChildren(...squares);
     this.#title.textContent = `Chess [${game.number}/${game.total}]`;
     this.#message.textContent = game.isSolved ? game.solution : game.hasGuessed ? WRONG : PROMPT;
-    this.#tally.textContent = `A new puzzle on every visit. Solved: ${game.solvedCount}/${game.total}`;
+    this.#tally.textContent = `Solved this session: ${game.solvedCount}/${game.total}`;
     this.#hintButton.hidden = game.isSolved;
   }
 
@@ -58,6 +65,7 @@ export class ChessBoardView {
 
     const classes = ['chess__square'];
     if ((row + column) % 2 === 1) classes.push('chess__square--dark');
+    if (piece && '♔♕♖♗♘♙'.includes(piece)) classes.push('chess__square--white-piece');
     if (game.selected === index) classes.push(game.isSolved ? 'chess__square--correct' : 'chess__square--wrong');
     if (game.hintSquare === index) classes.push('chess__square--hint');
 
@@ -68,6 +76,8 @@ export class ChessBoardView {
       attrs: {
         type: 'button',
         'data-square': String(index),
+        ...(column === 0 ? { 'data-rank': String(8 - row) } : {}),
+        ...(row === 7 ? { 'data-file': FILES[column] } : {}),
         'aria-label': piece ? `${name}, ${this.#pieceNames[piece]}` : name,
       },
     });

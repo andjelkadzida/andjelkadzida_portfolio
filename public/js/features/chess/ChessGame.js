@@ -11,6 +11,7 @@ export class ChessGame {
   #storage;
   #bus;
   #index;
+  #difficulty = 'all';
   #selected = null;
   #hintVisible = false;
   #solved = new Set();
@@ -23,9 +24,9 @@ export class ChessGame {
     this.#storage.set(STORAGE_KEY, this.#index);
   }
 
-  get number() { return this.#index + 1; }
-  get total() { return this.#puzzles.length; }
-  get solvedCount() { return this.#solved.size; }
+  get number() { return this.#matchingIndexes.indexOf(this.#index) + 1; }
+  get total() { return this.#matchingIndexes.length; }
+  get solvedCount() { return this.#matchingIndexes.filter((index) => this.#solved.has(index)).length; }
   get selected() { return this.#selected; }
   get isSolved() { return this.#selected === this.#puzzle.to; }
   get hasGuessed() { return this.#selected !== null; }
@@ -47,6 +48,7 @@ export class ChessGame {
   }
 
   select(square) {
+    if (this.isSolved) return;
     this.#selected = square;
     if (this.isSolved) this.#solved.add(this.#index);
     this.#changed();
@@ -58,7 +60,21 @@ export class ChessGame {
   }
 
   next() {
-    this.#index = (this.#index + 1) % this.#puzzles.length;
+    const indexes = this.#matchingIndexes;
+    this.#load(indexes[(indexes.indexOf(this.#index) + 1) % indexes.length]);
+  }
+
+  setDifficulty(difficulty) {
+    if (!['all', 'easy', 'challenge'].includes(difficulty)) {
+      throw new RangeError(`Unknown chess difficulty: ${difficulty}`);
+    }
+    if (difficulty === this.#difficulty) return;
+    this.#difficulty = difficulty;
+    this.#load(this.#matchingIndexes[0]);
+  }
+
+  #load(index) {
+    this.#index = index;
     this.#selected = null;
     this.#hintVisible = false;
     this.#storage.set(STORAGE_KEY, this.#index);
@@ -67,6 +83,11 @@ export class ChessGame {
 
   get #puzzle() {
     return this.#puzzles[this.#index];
+  }
+
+  get #matchingIndexes() {
+    return this.#puzzles.flatMap((puzzle, index) =>
+      this.#difficulty === 'all' || puzzle.difficulty === this.#difficulty ? [index] : []);
   }
 
   /** Random, but never the puzzle shown on the previous visit. */

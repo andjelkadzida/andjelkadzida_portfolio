@@ -23,6 +23,8 @@ public/                      The published site
       SafeStorage.js         Singleton localStorage wrapper that never throws
     utils/dom.js             DOM and media-query helpers
     features/
+      scroll.js              Lenis smooth scrolling, respecting reduced motion
+      keyboard-shortcuts.js  Keyboard navigation between sections and the terminal
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
       terminal/              Terminal (view), CommandRegistry, commands
@@ -54,13 +56,13 @@ public/                      The published site
 
 ## Common changes
 
-| To change | Edit |
-| --- | --- |
-| Page text, projects, links | `public/index.html` |
-| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js` |
-| Add a terminal command | `public/js/features/terminal/commands.js` |
-| Add a chess puzzle | `public/js/features/chess/puzzles.js` |
-| Colours or add a theme | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
+| To change                                                   | Edit                                                                                                                                                       |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page text, projects, links                                  | `public/index.html`                                                                                                                                        |
+| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js`                                                                                                                              |
+| Add a terminal command                                      | `public/js/features/terminal/commands.js`                                                                                                                  |
+| Add a chess puzzle                                          | `public/js/features/chess/puzzles.js`                                                                                                                      |
+| Colours or add a theme                                      | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
 
 ## Running locally
 
@@ -72,12 +74,32 @@ python3 -m http.server 8000 --directory public
 
 Then open http://localhost:8000.
 
+Smooth scrolling uses a pinned Lenis release from unpkg; if it is unavailable,
+the site falls back to native scrolling. Reduced-motion preferences disable Lenis.
+
+The terminal suggests commands as you type; Tab completes a unique match and
+Up/Down browse this session's command history. Use Alt+Shift+P, A, C or T to
+jump to Projects, About, Contact or the terminal, respectively. Shortcuts do
+not run while editing a form field.
+
+Chess puzzles can be filtered by difficulty. Each is mate in one; select the
+destination square to see an explanation. Solved counts last for the session
+and follow the selected filter.
+
+## Code scanning
+
+CodeQL scans JavaScript and GitHub Actions workflows on pushes and pull requests
+to `master`, weekly, and when manually run from GitHub Actions. Results appear
+under the repository's Security tab after a successful run. GitHub Actions and
+code scanning must be enabled; if CodeQL default setup is active, switch it to
+advanced setup before using this workflow.
+
 ## Deployment
 
 Deployment is automatic. The repository is connected to Cloudflare Workers
 Builds, which reads `wrangler.jsonc`:
 
-- **Push or merge to `main`** deploys to production at https://andjelkadzida.dev
+- **Push or merge to `master`** deploys to production at https://andjelkadzida.dev
   (and the `*.workers.dev` address).
 - **Any other branch or pull request** gets a preview build, and Cloudflare
   comments the result on the pull request.

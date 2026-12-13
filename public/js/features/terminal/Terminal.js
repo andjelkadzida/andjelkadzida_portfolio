@@ -11,33 +11,39 @@ export class Terminal {
   #registry;
   #log;
   #input;
+  #suggestions;
   #entries = [];
   #history = [];
   #historyIndex = 0;
+  #draft = '';
 
   constructor(container, registry) {
     this.#registry = registry;
     this.#log = container.querySelector('[data-terminal-log]');
     this.#input = container.querySelector('[data-terminal-input]');
+    this.#suggestions = container.querySelector('[data-terminal-suggestions]');
 
     container.querySelector('[data-terminal-form]').addEventListener('submit', (event) => {
       event.preventDefault();
       this.execute(this.#input.value);
     });
-    this.#input.addEventListener('keydown', (event) => this.#browseHistory(event));
+    this.#input.addEventListener('keydown', (event) => this.#handleKey(event));
+    this.#input.addEventListener('input', () => this.#updateSuggestions());
     container.querySelectorAll('[data-command]').forEach((button) => {
       button.addEventListener('click', () => this.execute(button.dataset.command));
     });
   }
 
   /** Runs one line of input and shows the result. */
-  execute(rawInput) {
+  execute(rawInput, { recordHistory = true } = {}) {
     const input = String(rawInput ?? '').trim();
     if (!input) return;
 
     this.#input.value = '';
-    this.#history = [...this.#history, input].slice(-MAX_HISTORY);
+    if (recordHistory) this.#history = [...this.#history, input].slice(-MAX_HISTORY);
     this.#historyIndex = this.#history.length;
+    this.#draft = '';
+    this.#updateSuggestions();
 
     const [name, ...args] = input.toLowerCase().split(/\s+/);
     const command = this.#registry.find(name);
@@ -53,12 +59,34 @@ export class Terminal {
     this.#render();
   }
 
-  #browseHistory(event) {
+  #handleKey(event) {
+    if (event.key === 'Tab' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
+      const matches = this.#matchingCommands();
+      if (matches.length === 1 && this.#input.value.toLowerCase() !== matches[0]) {
+        event.preventDefault();
+        this.#input.value = matches[0];
+        this.#updateSuggestions();
+      }
+      return;
+    }
+
     const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
-    if (!step || this.#history.length === 0) return;
+    if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || this.#history.length === 0) return;
     event.preventDefault();
+    if (step === -1 && this.#historyIndex === this.#history.length) this.#draft = this.#input.value;
     this.#historyIndex = Math.max(0, Math.min(this.#history.length, this.#historyIndex + step));
-    this.#input.value = this.#history[this.#historyIndex] ?? '';
+    this.#input.value = this.#history[this.#historyIndex] ?? this.#draft;
+    this.#updateSuggestions();
+  }
+
+  #matchingCommands() {
+    const input = this.#input.value;
+    return /^[a-z]+$/i.test(input) ? this.#registry.suggestions(input) : [];
+  }
+
+  #updateSuggestions() {
+    const matches = this.#matchingCommands();
+    this.#suggestions.textContent = matches.length ? `Suggestions: ${matches.join(', ')}` : '';
   }
 
   #render() {

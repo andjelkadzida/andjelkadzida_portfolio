@@ -29,4 +29,12 @@ export class CommandRegistry {
   listed() {
     return [...this.#commands.values()].filter((command) => command.description);
   }
+
+  /** Visible command names and aliases that begin with the given prefix. */
+  suggestions(prefix) {
+    return [...this.#commands.values()]
+      .filter((command) => command.description || command.name === 'help')
+      .flatMap((command) => [command.name, ...(command.aliases ?? [])])
+      .filter((name) => name.startsWith(prefix.toLowerCase()));
+  }
 }
