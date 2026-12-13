@@ -53,7 +53,7 @@ export class ChessBoardView {
 
     this.#board.replaceChildren(...squares);
     this.#title.textContent = `Chess [${game.number}/${game.total}]`;
-    this.#message.textContent = game.isSolved ? game.solution : game.hasGuessed ? WRONG : PROMPT;
+    this.#message.textContent = game.isSolved ? `Solved! ${game.solution}` : game.hasGuessed ? WRONG : PROMPT;
     this.#tally.textContent = `Solved this session: ${game.solvedCount}/${game.total}`;
     this.#hintButton.hidden = game.isSolved;
   }

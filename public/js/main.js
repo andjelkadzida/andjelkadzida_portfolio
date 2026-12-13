@@ -20,6 +20,8 @@ import { ThemeSwitcher } from './features/theme/ThemeSwitcher.js';
 import { prefersLightScheme, prefersReducedMotion, scrollIntoView } from './utils/dom.js';
 
 function start() {
+  document.querySelector('[data-current-year]').textContent = String(new Date().getFullYear());
+
   const bus = EventBus.getInstance();
   const storage = SafeStorage.getInstance();
 
