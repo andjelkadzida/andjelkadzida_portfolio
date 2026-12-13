@@ -19,6 +19,8 @@ export class Terminal {
 
   constructor(container, registry) {
     this.#registry = registry;
+    container.querySelector('[data-terminal-ui]').hidden = false;
+    container.querySelector('[data-terminal-fallback]').hidden = true;
     this.#log = container.querySelector('[data-terminal-log]');
     this.#input = container.querySelector('[data-terminal-input]');
     this.#suggestions = container.querySelector('[data-terminal-suggestions]');

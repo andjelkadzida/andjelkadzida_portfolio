@@ -10,6 +10,8 @@ wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
   favicon.svg
+  og-image.png               Social sharing preview
+  fonts/                     Self-hosted fonts and their OFL license
   css/
     base.css                 Design tokens, the three themes, element defaults
     layout.css               Page shell, grid, header and footer
@@ -23,7 +25,6 @@ public/                      The published site
       SafeStorage.js         Singleton localStorage wrapper that never throws
     utils/dom.js             DOM and media-query helpers
     features/
-      scroll.js              Lenis smooth scrolling, respecting reduced motion
       keyboard-shortcuts.js  Keyboard navigation between sections and the terminal
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
@@ -74,8 +75,9 @@ python3 -m http.server 8000 --directory public
 
 Then open http://localhost:8000.
 
-Smooth scrolling uses a pinned Lenis release from unpkg; if it is unavailable,
-the site falls back to native scrolling. Reduced-motion preferences disable Lenis.
+Smooth scrolling uses native browser behavior, with reduced-motion preferences
+respected by the stylesheet and scroll helpers. Fonts are served locally from
+`public/fonts/`.
 
 The terminal suggests commands as you type; Tab completes a unique match and
 Up/Down browse this session's command history. Use Alt+Shift+P, A, C or T to
