@@ -21,6 +21,8 @@ export class ChessBoardView {
   constructor(container, { game, bus, pieceNames }) {
     this.#game = game;
     this.#pieceNames = pieceNames;
+    container.querySelector('[data-chess-ui]').hidden = false;
+    container.querySelector('[data-chess-fallback]').hidden = true;
     this.#title = container.querySelector('[data-chess-title]');
     this.#message = container.querySelector('[data-chess-message]');
     this.#board = container.querySelector('[data-chess-board]');
@@ -53,7 +55,7 @@ export class ChessBoardView {
 
     this.#board.replaceChildren(...squares);
     this.#title.textContent = `Chess [${game.number}/${game.total}]`;
-    this.#message.textContent = game.isSolved ? game.solution : game.hasGuessed ? WRONG : PROMPT;
+    this.#message.textContent = game.isSolved ? `Solved! ${game.solution}` : game.hasGuessed ? WRONG : PROMPT;
     this.#tally.textContent = `Solved this session: ${game.solvedCount}/${game.total}`;
     this.#hintButton.hidden = game.isSolved;
   }
