@@ -23,6 +23,7 @@ public/                      The published site
       SafeStorage.js         Singleton localStorage wrapper that never throws
     utils/dom.js             DOM and media-query helpers
     features/
+      scroll.js              Lenis smooth scrolling, respecting reduced motion
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
       terminal/              Terminal (view), CommandRegistry, commands
@@ -71,6 +72,17 @@ python3 -m http.server 8000 --directory public
 ```
 
 Then open http://localhost:8000.
+
+Smooth scrolling uses a pinned Lenis release from unpkg; if it is unavailable,
+the site falls back to native scrolling. Reduced-motion preferences disable Lenis.
+
+## Code scanning
+
+CodeQL scans JavaScript and GitHub Actions workflows on pushes and pull requests
+to `master`, weekly, and when manually run from GitHub Actions. Results appear
+under the repository's Security tab after a successful run. GitHub Actions and
+code scanning must be enabled; if CodeQL default setup is active, switch it to
+advanced setup before using this workflow.
 
 ## Deployment
 
