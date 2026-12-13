@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anđelka Džida — Software Engineer</title>
+  <meta name="description" content="Anđelka Džida is a software engineer currently working as a Salesforce Developer. Personal projects, mobile apps and contact.">
+  <meta property="og:title" content="Anđelka Džida — Software Engineer">
+  <meta property="og:description" content="Anđelka Džida is a software engineer currently working as a Salesforce Developer. Personal projects, mobile apps and contact.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andjelkadzida.dev/">
+  <link rel="canonical" href="https://andjelkadzida.dev/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Blocking on purpose: applies the saved theme before first paint. -->
+  <script src="js/theme-boot.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="top" class="page">
+
+  <header class="site-header">
+    <a class="link site-header__brand" href="#top"><span class="accent">~/</span>andjelkadzida.dev</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="link link--arrow" href="#projects">Projects</a>
+      <a class="link link--arrow" href="#about">About</a>
+      <a class="link link--arrow" href="#contact">Contact</a>
+    </nav>
+    <div class="theme-switcher" role="group" aria-label="Theme" data-theme-switcher>
+      <span class="muted">Theme:</span>
+      <button type="button" class="theme-switcher__option" data-theme-option="night" aria-pressed="false">Night</button>
+      <button type="button" class="theme-switcher__option" data-theme-option="day" aria-pressed="false">Day</button>
+      <button type="button" class="theme-switcher__option" data-theme-option="forest" aria-pressed="false">Forest</button>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <section class="pane pane--feature col-12">
+      <h2 class="pane__title">Who am I</h2>
+      <div class="prompt"><span class="accent">$</span> whoami</div>
+      <h1 class="display hero__name">Anđelka<br>Džida</h1>
+      <div class="hero__typing" aria-hidden="true"><span class="accent">&gt;</span> <span data-typewriter>Salesforce Developer</span><span class="cursor accent">▌</span></div>
+      <p class="hero__intro"><span data-greeting>Hey!</span> I'm a software engineer, currently working as a <span class="accent">Salesforce Developer</span>. After hours I build mobile apps and open-source Flutter packages.</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="mailto:andjelkadzida@gmail.com">-&gt; Email me</a>
+        <a class="button button--secondary" href="https://linkedin.com/in/andjelkadzida">-&gt; LinkedIn</a>
+      </div>
+    </section>
+
+    <section class="pane col-12" data-terminal>
+      <h2 class="pane__title">Terminal</h2>
+      <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
+      <form class="terminal__form" data-terminal-form>
+        <span class="terminal__prompt accent" aria-hidden="true">$</span>
+        <input class="terminal__input" type="text" aria-label="Command" placeholder="Type help and press Enter" autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
+        <button type="submit" class="chip">Run</button>
+      </form>
+      <div class="terminal__shortcuts">
+        <span class="muted small">Or tap:</span>
+        <button type="button" class="chip" data-command="whoami">whoami</button>
+        <button type="button" class="chip" data-command="projects">projects</button>
+        <button type="button" class="chip" data-command="stack">stack</button>
+        <button type="button" class="chip" data-command="contact">contact</button>
+        <button type="button" class="chip" data-command="theme">theme</button>
+        <button type="button" class="chip" data-command="clear">clear</button>
+      </div>
+    </section>
+
+    <section id="projects" class="pane col-8">
+      <h2 class="pane__title">Projects [3]</h2>
+      <p class="projects__intro">Things I made in my own time.</p>
+
+      <article class="project">
+        <span class="project__number">01</span>
+        <div class="project__body">
+          <h3 class="project__name">VApp</h3>
+          <div class="project__kind">Android + iOS</div>
+          <p class="project__summary">A tour guide app for the city of Valjevo.</p>
+          <div class="project__links">
+            <a class="link link--arrow" href="https://play.google.com/store/apps/details?id=com.andjelkadzida.vodic_kroz_valjevo">Google Play</a>
+            <a class="link link--arrow" href="https://apps.apple.com/rs/app/valjevo-tour-guide/id6479578337">App Store</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <span class="project__number">02</span>
+        <div class="project__body">
+          <h3 class="project__name">fluent_tts</h3>
+          <div class="project__kind">Flutter plugin · Open source</div>
+          <p class="project__summary">Text-to-speech for Flutter that needs no setup and speaks in the app's language. Runs on Android, iOS, macOS, Web, Windows and Linux.</p>
+          <div class="project__links">
+            <a class="link link--arrow" href="https://github.com/andjelkadzida/fluent-tts">GitHub</a>
+            <a class="link link--arrow" href="https://pub.dev/packages/fluent_tts">pub.dev</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <span class="project__number">03</span>
+        <div class="project__body">
+          <h3 class="project__name">Kviz, pliz!</h3>
+          <div class="project__kind">Android</div>
+          <p class="project__summary">A quiz game, and my first Android application.</p>
+          <div class="project__links">
+            <a class="link link--arrow" href="https://play.google.com/store/apps/details?id=andjelka.kvizpliz">Google Play</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="pane__footer pane__footer--tight">
+        <a class="link link--arrow" href="https://github.com/andjelkadzida">Everything else on GitHub</a>
+      </div>
+    </section>
+
+    <section class="pane col-4">
+      <h2 class="pane__title">Now</h2>
+      <dl class="facts">
+        <div class="facts__row"><dt>Role</dt><dd>Salesforce Developer</dd></div>
+        <div class="facts__row"><dt>Exp</dt><dd>6 years of software engineering</dd></div>
+        <div class="facts__row"><dt>Daily</dt><dd>Apex, Lightning Web Components, SOQL, Flows</dd></div>
+        <div class="facts__row"><dt>Also</dt><dd>Java, Spring Boot, React, TypeScript</dd></div>
+        <div class="facts__row"><dt>Fun</dt><dd>Flutter, Dart, Android, iOS</dd></div>
+        <div class="facts__row"><dt>Speaks</dt><dd>Serbian, English, German</dd></div>
+      </dl>
+      <div class="pane__footer">
+        <a class="link link--arrow" href="https://www.salesforce.com/trailblazer/adzida12">Trailhead profile</a>
+      </div>
+    </section>
+
+    <section id="about" class="pane col-7">
+      <h2 class="pane__title">About</h2>
+      <p class="about__lead">I like software that is clean underneath and obvious on top. I started as a full-stack engineer and moved to Salesforce, so I still think in architecture and tests first.</p>
+      <p class="about__aside">When I'm not at a keyboard: chess, amateur photography, reading and writing, and anything with four legs.</p>
+      <div class="about__label">Curious about</div>
+      <ul class="tags">
+        <li class="tag">Digital forensics</li>
+        <li class="tag">Cybersecurity</li>
+        <li class="tag">Arduino</li>
+        <li class="tag">Mobile development</li>
+      </ul>
+    </section>
+
+    <section id="chess" class="pane col-5" data-chess>
+      <h2 class="pane__title" data-chess-title>Chess</h2>
+      <p class="chess__message" aria-live="polite" data-chess-message></p>
+      <div class="chess__board" data-chess-board></div>
+      <div class="chess__footer">
+        <p class="chess__tally" data-chess-tally></p>
+        <div class="chess__actions">
+          <button type="button" class="chip" data-chess-hint>Hint</button>
+          <button type="button" class="chip" data-chess-next>Next puzzle</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="pane pane--feature col-12">
+      <h2 class="pane__title">Contact</h2>
+      <div class="prompt"><span class="accent">$</span> echo "Say hi"</div>
+      <div class="display contact__headline">Say hi<span class="accent">.</span></div>
+      <div class="contact__rows">
+        <div class="contact__row">
+          <span class="contact__label">Email</span>
+          <a class="link link--arrow contact__link" href="mailto:andjelkadzida@gmail.com">andjelkadzida@gmail.com</a>
+          <button type="button" class="chip contact__copy" data-copy="andjelkadzida@gmail.com">Copy</button>
+        </div>
+        <div class="contact__row">
+          <span class="contact__label">LinkedIn</span>
+          <a class="link link--arrow contact__link" href="https://linkedin.com/in/andjelkadzida">linkedin.com/in/andjelkadzida</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-footer__mode">NORMAL</span>
+    <span>andjelkadzida.dev</span>
+    <span class="site-footer__copyright">© 2026 Anđelka Džida</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Design tokens, themes and element defaults. */
+
+:root,
+[data-theme="night"] {
+  --bg: #0D0E12;
+  --fg: #E7E4DC;
+  --mut: #9A9AA3;
+  --line: #34353D;
+  --acc: #FF9457;
+  --sq: #23252D;
+}
+
+[data-theme="day"] {
+  --bg: #EEF1F4;
+  --fg: #14161A;
+  --mut: #4D545E;
+  --line: #A9B1BC;
+  --acc: #1D46C7;
+  --sq: #D0D8E1;
+}
+
+[data-theme="forest"] {
+  --bg: #0E1512;
+  --fg: #DCE7DD;
+  --mut: #8FA397;
+  --line: #2E3D35;
+  --acc: #8FE0A0;
+  --sq: #1D2A23;
+}
+
+:root {
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Doto', var(--font-mono);
+  --radius: 6px;
+  --radius-small: 4px;
+  --tap: 44px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background .25s, color .25s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Utilities */
+.accent { color: var(--acc); }
+.muted { color: var(--mut); }
+.small { font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

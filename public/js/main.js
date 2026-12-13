@@ -1,0 +1,55 @@
+/**
+ * Composition root: the only file that knows how the pieces fit together.
+ * Every feature receives what it needs here instead of reaching for globals.
+ */
+import * as content from './config/content.js';
+import { EventBus } from './core/EventBus.js';
+import { SafeStorage } from './core/SafeStorage.js';
+import { ChessBoardView } from './features/chess/ChessBoardView.js';
+import { ChessGame } from './features/chess/ChessGame.js';
+import { PIECE_NAMES, PUZZLES } from './features/chess/puzzles.js';
+import { CopyButton } from './features/contact/CopyButton.js';
+import { renderGreeting } from './features/hero/Greeting.js';
+import { Typewriter } from './features/hero/Typewriter.js';
+import { CommandRegistry } from './features/terminal/CommandRegistry.js';
+import { registerCommands } from './features/terminal/commands.js';
+import { Terminal } from './features/terminal/Terminal.js';
+import { ThemeManager } from './features/theme/ThemeManager.js';
+import { ThemeSwitcher } from './features/theme/ThemeSwitcher.js';
+import { prefersLightScheme, prefersReducedMotion, scrollIntoView } from './utils/dom.js';
+
+function start() {
+  const bus = EventBus.getInstance();
+  const storage = SafeStorage.getInstance();
+
+  const themeManager = ThemeManager.getInstance({ storage, bus, prefersLight: prefersLightScheme() });
+  themeManager.init();
+  new ThemeSwitcher(document.querySelector('[data-theme-switcher]'), { themeManager, bus });
+
+  renderGreeting(document.querySelector('[data-greeting]'));
+  new Typewriter(document.querySelector('[data-typewriter]'), content.PROFILE.typingPhrases)
+    .start({ animate: !prefersReducedMotion() });
+
+  const chessPane = document.querySelector('[data-chess]');
+  const chess = new ChessGame({ puzzles: PUZZLES, storage, bus });
+  new ChessBoardView(chessPane, { game: chess, bus, pieceNames: PIECE_NAMES });
+
+  const registry = new CommandRegistry();
+  const terminal = new Terminal(document.querySelector('[data-terminal]'), registry);
+  registerCommands(registry, {
+    content,
+    themeManager,
+    chess,
+    clear: () => terminal.clear(),
+    focusChess: () => scrollIntoView(chessPane),
+  });
+  terminal.execute('help');
+
+  document.querySelectorAll('[data-copy]').forEach((button) => new CopyButton(button));
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', start);
+} else {
+  start();
+}
