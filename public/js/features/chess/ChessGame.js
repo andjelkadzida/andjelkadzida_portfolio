@@ -65,7 +65,7 @@ export class ChessGame {
   }
 
   setDifficulty(difficulty) {
-    if (!['all', 'easy', 'challenge'].includes(difficulty)) {
+    if (!['all', 'easy', 'medium', 'hard'].includes(difficulty)) {
       throw new RangeError(`Unknown chess difficulty: ${difficulty}`);
     }
     if (difficulty === this.#difficulty) return;
