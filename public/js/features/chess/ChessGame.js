@@ -20,6 +20,7 @@ export class ChessGame {
   #position;
   #moveIndex = 0;
   #isSolved = false;
+  #advancePaused = false;
 
   constructor({ puzzles, storage, bus, random = Math.random }) {
     this.#puzzles = puzzles;
@@ -39,10 +40,17 @@ export class ChessGame {
   get solution() { return this.#puzzle.solution; }
   get movesRemaining() { return Math.ceil((this.#moves.length - this.#moveIndex) / 2); }
   get hasProgress() { return this.#moveIndex > 0 && !this.isSolved; }
+  get advancePaused() { return this.#advancePaused; }
 
   /** The square to outline as a hint, or null. */
   get hintSquare() {
     return this.#hintVisible && !this.isSolved ? this.#moves[this.#moveIndex].from : null;
+  }
+
+  get hintSquares() {
+    if (!this.#hintVisible || this.isSolved) return [];
+    const move = this.#moves[this.#moveIndex];
+    return [move.from, move.to];
   }
 
   get position() {
@@ -72,6 +80,21 @@ export class ChessGame {
     this.#changed();
   }
 
+  pauseAutoAdvance() {
+    if (!this.isSolved || this.#advancePaused) return;
+    clearTimeout(this.#nextTimer);
+    this.#nextTimer = null;
+    this.#advancePaused = true;
+    this.#changed();
+  }
+
+  resumeAutoAdvance() {
+    if (!this.isSolved || !this.#advancePaused) return;
+    this.#advancePaused = false;
+    this.#nextTimer = setTimeout(() => this.next(), SOLVED_DELAY);
+    this.#changed();
+  }
+
   next() {
     const indexes = this.#matchingIndexes;
     this.#load(indexes[(indexes.indexOf(this.#index) + 1) % indexes.length]);
@@ -95,6 +118,7 @@ export class ChessGame {
     this.#position = { ...this.#puzzle.pieces };
     this.#moveIndex = 0;
     this.#isSolved = false;
+    this.#advancePaused = false;
     this.#storage.set(STORAGE_KEY, this.#index);
     this.#changed();
   }

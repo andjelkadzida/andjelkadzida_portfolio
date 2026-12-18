@@ -493,17 +493,45 @@
   min-width: 0;
 }
 
-.photography__post iframe {
+.photography__post {
   display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 460px;
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
-  background: #fff;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
 }
 
-.photography__post .link {
+.photography__post:hover {
+  border-color: var(--acc);
+  transform: translateY(-2px);
+}
+
+.photography__preview {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, transparent 38%, color-mix(in srgb, var(--acc) 18%, transparent) 38% 62%, transparent 62%),
+    linear-gradient(45deg, var(--sq), var(--bg));
+  color: var(--mut);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 8vw, 72px);
+}
+
+.photography__preview span {
+  width: 1.25em;
+  height: 1.25em;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.photography__post .photography__label {
+  min-height: 52px;
+  padding: 8px 12px;
   font-size: 13px;
 }
 

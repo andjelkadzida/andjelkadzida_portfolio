@@ -46,6 +46,21 @@ test('manual navigation cancels a pending advance', (t) => {
   assert.equal(game.position[2], '♖');
 });
 
+test('pausing and resuming the solved countdown prevents or restarts auto-advance', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const game = createGame();
+  game.select(1);
+  t.mock.timers.tick(2000);
+  game.pauseAutoAdvance();
+  t.mock.timers.tick(5000);
+  assert.equal(game.number, 1);
+  assert.equal(game.advancePaused, true);
+  game.resumeAutoAdvance();
+  assert.equal(game.advancePaused, false);
+  t.mock.timers.tick(5000);
+  assert.equal(game.number, 2);
+});
+
 test('changing difficulty cancels a pending advance and respects the filter', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const game = createGame();
@@ -81,6 +96,7 @@ test('a multi-move puzzle plays the reply and waits for the final move', (t) => 
   assert.equal(game.position[3], '♚');
   game.showHint();
   assert.equal(game.hintSquare, 1);
+  assert.deepEqual(game.hintSquares, [1, 3]);
   t.mock.timers.tick(5000);
   assert.equal(game.number, 1);
   game.select(3);

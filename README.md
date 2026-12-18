@@ -87,13 +87,14 @@ not run while editing a form field.
 Chess puzzles can be filtered by difficulty. Find mate in one, two or three
 moves by selecting the destination square for each White move; Black's forced reply is
 played automatically. A solved puzzle shows an explanation before the next
-puzzle in the selected difficulty loads five seconds later. The Next puzzle
-button also advances immediately. Solved counts last for the session and
+puzzle in the selected difficulty loads five seconds later. The solved state
+can pause or resume that countdown. The Next puzzle button advances immediately.
+Hints mark both the piece's current square and its destination. Solved counts last for the session and
 follow the selected filter.
 
-Photography features four selected Instagram posts and a link to
-`@photography_by_andjelka`. The lazy-loaded embeds need access to Instagram;
-each has a direct post link if the embed is unavailable.
+Photography features four selected Instagram post links and a link to
+`@photography_by_andjelka`. Lightweight visual cards avoid loading Instagram
+embeds; each card opens the original post.
 
 Run the chess state tests with `node --test tests/chess.test.mjs` (Node.js 22+).
 
