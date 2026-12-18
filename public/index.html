@@ -65,19 +65,23 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="link site-header__brand" href="#top"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <nav class="site-nav" aria-label="Main">
-        <a class="link link--arrow" href="#projects">Projects</a>
-        <a class="link link--arrow" href="#about">About</a>
-        <a class="link link--arrow" href="#photography">Photography</a>
-        <a class="link link--arrow" href="#contact">Contact</a>
-      </nav>
-      <div class="theme-switcher" role="group" aria-label="Theme" data-theme-switcher>
-        <span class="muted">Theme:</span>
-        <button type="button" class="theme-switcher__option" data-theme-option="night"
-          aria-pressed="false">Night</button>
-        <button type="button" class="theme-switcher__option" data-theme-option="day" aria-pressed="false">Day</button>
-        <button type="button" class="theme-switcher__option" data-theme-option="forest"
-          aria-pressed="false">Forest</button>
+      <button type="button" class="site-header__menu chip" aria-expanded="false" aria-controls="header-controls"
+        data-menu-toggle>Menu</button>
+      <div id="header-controls" class="site-header__controls" data-header-controls>
+        <nav class="site-nav" aria-label="Main">
+          <a class="link link--arrow" href="#projects">Projects</a>
+          <a class="link link--arrow" href="#about">About</a>
+          <a class="link link--arrow" href="#photography">Photography</a>
+          <a class="link link--arrow" href="#contact">Contact</a>
+        </nav>
+        <div class="theme-switcher" role="group" aria-label="Theme" data-theme-switcher>
+          <span class="muted">Theme:</span>
+          <button type="button" class="theme-switcher__option" data-theme-option="night"
+            aria-pressed="false">Night</button>
+          <button type="button" class="theme-switcher__option" data-theme-option="day" aria-pressed="false">Day</button>
+          <button type="button" class="theme-switcher__option" data-theme-option="forest"
+            aria-pressed="false">Forest</button>
+        </div>
       </div>
     </header>
 
@@ -94,48 +98,40 @@
           packages.</p>
         <div class="hero__actions">
           <a class="button button--primary" href="mailto:andjelkadzida@gmail.com">-&gt; Email me</a>
+          <a class="button button--secondary" href="resume.html">-&gt; View résumé</a>
+          <a class="button button--secondary" href="https://github.com/andjelkadzida">-&gt; GitHub</a>
           <a class="button button--secondary" href="https://linkedin.com/in/andjelkadzida">-&gt; LinkedIn</a>
-        </div>
-      </section>
-
-      <section class="pane col-12" data-terminal>
-        <h2 class="pane__title">Terminal</h2>
-        <p class="terminal__fallback terminal__help" data-terminal-fallback>The interactive terminal needs JavaScript.
-          Use the site navigation and links to explore the portfolio.</p>
-        <div data-terminal-ui hidden>
-          <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
-          <form class="terminal__form" data-terminal-form>
-            <span class="terminal__prompt accent" aria-hidden="true">$</span>
-            <input class="terminal__input" type="text" aria-label="Command"
-              aria-describedby="terminal-help terminal-suggestions" placeholder="Type help and press Enter"
-              autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
-            <button type="submit" class="chip">Run</button>
-          </form>
-          <p id="terminal-help" class="terminal__help">Up/Down: history · Tab: complete a unique command</p>
-          <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
-          <div class="terminal__shortcuts">
-            <span class="muted small">Or tap:</span>
-            <button type="button" class="chip" data-command="whoami">whoami</button>
-            <button type="button" class="chip" data-command="projects">projects</button>
-            <button type="button" class="chip" data-command="stack">stack</button>
-            <button type="button" class="chip" data-command="contact">contact</button>
-            <button type="button" class="chip" data-command="theme">theme</button>
-            <button type="button" class="chip" data-command="clear">clear</button>
-          </div>
         </div>
       </section>
 
       <section id="projects" class="pane col-8" tabindex="-1">
         <h2 class="pane__title">Projects [3]</h2>
-        <p class="projects__intro">Things I made in my own time.</p>
+        <p class="projects__intro">Published products, open-source software, and a first Android project.</p>
 
         <article class="project">
           <span class="project__number">01</span>
           <div class="project__body">
-            <h3 class="project__name">VApp</h3>
-            <div class="project__kind">Android + iOS</div>
-            <p class="project__summary">A tour guide app for the city of Valjevo.</p>
+            <div class="project__heading">
+              <div>
+                <h3 class="project__name">VApp</h3>
+                <div class="project__kind">Valjevo Tour Guide · Android + iOS</div>
+              </div>
+              <picture>
+                <source srcset="images/projects/vapp.webp" type="image/webp">
+                <img class="project__icon" src="images/projects/vapp.jpg" alt="" width="512" height="512" loading="lazy"
+                  decoding="async">
+              </picture>
+            </div>
+            <p class="project__summary">A city companion for discovering Valjevo through landmarks, local stories,
+              hotels, restaurants, map directions, and read-aloud content.</p>
+            <ul class="project__tags" aria-label="VApp highlights">
+              <li class="tag">Cross-platform</li>
+              <li class="tag">Text-to-speech</li>
+              <li class="tag">Maps</li>
+              <li class="tag">Dark mode</li>
+            </ul>
             <div class="project__links">
+              <a class="link link--arrow" href="projects/vapp.html">Case study</a>
               <a class="link link--arrow"
                 href="https://play.google.com/store/apps/details?id=com.andjelkadzida.vodic_kroz_valjevo">Google
                 Play</a>
@@ -148,11 +144,30 @@
         <article class="project">
           <span class="project__number">02</span>
           <div class="project__body">
-            <h3 class="project__name">fluent_tts</h3>
-            <div class="project__kind">Flutter plugin · Open source</div>
-            <p class="project__summary">Text-to-speech for Flutter that needs no setup and speaks in the app's language.
-              Runs on Android, iOS, macOS, Web, Windows and Linux.</p>
+            <div class="project__heading">
+              <div>
+                <h3 class="project__name">fluent_tts</h3>
+                <div class="project__kind">Flutter plugin · Open source · 6 platforms</div>
+              </div>
+              <picture>
+                <source srcset="images/projects/fluent-tts-640.webp 640w, images/projects/fluent-tts.webp 1200w"
+                  sizes="(max-width: 900px) 120px, 180px" type="image/webp">
+                <img class="project__visual" src="images/projects/fluent-tts-640.jpg"
+                  srcset="images/projects/fluent-tts-640.jpg 640w, images/projects/fluent-tts.png 1200w"
+                  sizes="(max-width: 900px) 120px, 180px" alt="" width="1200" height="600" loading="lazy"
+                  decoding="async">
+              </picture>
+            </div>
+            <p class="project__summary">A setup-light text-to-speech plugin for Android, iOS, macOS, web, Windows, and
+              Linux, with automatic language selection, speech controls, voice management, and platform integrations.</p>
+            <ul class="project__tags" aria-label="fluent_tts highlights">
+              <li class="tag">Flutter</li>
+              <li class="tag">Dart</li>
+              <li class="tag">Accessibility</li>
+              <li class="tag">Open source</li>
+            </ul>
             <div class="project__links">
+              <a class="link link--arrow" href="projects/fluent-tts.html">Case study</a>
               <a class="link link--arrow" href="https://github.com/andjelkadzida/fluent-tts">GitHub</a>
               <a class="link link--arrow" href="https://pub.dev/packages/fluent_tts">pub.dev</a>
             </div>
@@ -162,10 +177,26 @@
         <article class="project">
           <span class="project__number">03</span>
           <div class="project__body">
-            <h3 class="project__name">Kviz, pliz!</h3>
-            <div class="project__kind">Android</div>
-            <p class="project__summary">A quiz game, and my first Android application.</p>
+            <div class="project__heading">
+              <div>
+                <h3 class="project__name">Kviz, pliz!</h3>
+                <div class="project__kind">Android · First published app</div>
+              </div>
+              <picture>
+                <source srcset="images/projects/kviz-pliz.webp" type="image/webp">
+                <img class="project__icon" src="images/projects/kviz-pliz.jpg" alt="" width="512" height="512"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <p class="project__summary">A general-knowledge quiz where correct answers earn points, incorrect answers
+              can be retried, and players can return to their best score.</p>
+            <ul class="project__tags" aria-label="Kviz, pliz! highlights">
+              <li class="tag">Android</li>
+              <li class="tag">Quiz</li>
+              <li class="tag">Scoring</li>
+            </ul>
             <div class="project__links">
+              <a class="link link--arrow" href="projects/kviz-pliz.html">Case study</a>
               <a class="link link--arrow" href="https://play.google.com/store/apps/details?id=andjelka.kvizpliz">Google
                 Play</a>
             </div>
@@ -204,18 +235,51 @@
             <dt>Speaks</dt>
             <dd>Serbian, English, German</dd>
           </div>
+          <div class="facts__row">
+            <dt>Focus</dt>
+            <dd>Clean architecture, testing, accessibility</dd>
+          </div>
+          <div class="facts__row">
+            <dt>Built</dt>
+            <dd>2 mobile apps and 1 open-source package</dd>
+          </div>
         </dl>
         <div class="pane__footer">
           <a class="link link--arrow" href="https://www.salesforce.com/trailblazer/adzida12">Trailhead profile</a>
         </div>
       </section>
 
+      <section class="pane col-12 terminal-pane" data-terminal>
+        <h2 class="pane__title">Terminal</h2>
+        <p class="terminal__fallback terminal__help" data-terminal-fallback>The interactive terminal needs JavaScript.
+          Use the site navigation and links to explore the portfolio.</p>
+        <div data-terminal-ui hidden>
+          <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
+          <form class="terminal__form" data-terminal-form>
+            <span class="terminal__prompt accent" aria-hidden="true">$</span>
+            <input class="terminal__input" type="text" aria-label="Command"
+              aria-describedby="terminal-help terminal-suggestions" placeholder="Type help and press Enter"
+              autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
+            <button type="submit" class="chip">Run</button>
+          </form>
+          <p id="terminal-help" class="terminal__help">Up/Down: history · Tab: complete a unique command</p>
+          <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
+          <div class="terminal__shortcuts">
+            <span class="muted small">Or tap:</span>
+            <button type="button" class="chip" data-command="whoami">whoami</button>
+            <button type="button" class="chip" data-command="projects">projects</button>
+            <button type="button" class="chip" data-command="stack">stack</button>
+            <button type="button" class="chip" data-command="contact">contact</button>
+            <button type="button" class="chip" data-command="theme">theme</button>
+            <button type="button" class="chip" data-command="clear">clear</button>
+          </div>
+        </div>
+      </section>
+
       <section id="about" class="pane col-7" tabindex="-1">
         <h2 class="pane__title">About</h2>
-        <p class="about__lead">I like software that is clean underneath and obvious on top. I started as a full-stack
-          engineer and moved to Salesforce, so I still think in architecture and tests first.</p>
-        <p class="about__aside">When I'm not at a keyboard: chess, amateur photography, reading and writing, and
-          animals.</p>
+        <p class="about__lead">I am passionate about creating software solutions that are not only well-structured but also user-friendly, ensuring a delightful experience for everyone involved. Starting off as a full-stack engineer, I honed my technical skills across various development layers. This strong foundation paved my way into Salesforce, where I've embraced architectural design and testing methodologies. With my diverse experience, I enthusiastically drive innovation while placing a high importance on quality and usability in every project I tackle.</p>
+        <p class="about__aside">When I'm not at a keyboard: chess, amateur photography, reading and writing, and animals.</p>
         <div class="about__label">Curious about</div>
         <ul class="tags">
           <li class="tag">Digital forensics</li>
@@ -260,19 +324,63 @@
           from my Instagram.</p>
         <div class="photography__gallery">
           <a class="photography__post" href="https://www.instagram.com/p/DIb6Btmonrb/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview" aria-hidden="true"><span>01</span></span>
+            <span class="photography__preview">
+              <picture>
+                <source srcset="images/photography/photo-1-360.webp 360w, images/photography/photo-1-720.webp 720w,
+                    images/photography/photo-1.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                <img class="photography__image" src="images/photography/photo-1-720.jpg"
+                  srcset="images/photography/photo-1-360.jpg 360w, images/photography/photo-1-720.jpg 720w,
+                    images/photography/photo-1.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" alt="A bee collecting pollen from a yellow dandelion" width="1080"
+                  height="1080" loading="lazy" decoding="async">
+              </picture>
+            </span>
             <span class="photography__label link link--arrow">View photo 1 on Instagram</span>
           </a>
           <a class="photography__post" href="https://www.instagram.com/p/DDm4gU_s47L/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview" aria-hidden="true"><span>02</span></span>
+            <span class="photography__preview">
+              <picture>
+                <source srcset="images/photography/photo-2-360.webp 360w, images/photography/photo-2-720.webp 720w,
+                    images/photography/photo-2.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                <img class="photography__image" src="images/photography/photo-2-720.jpg"
+                  srcset="images/photography/photo-2-360.jpg 360w, images/photography/photo-2-720.jpg 720w,
+                    images/photography/photo-2.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" alt="A white Orthodox church beneath a clear blue sky" width="1080"
+                  height="1080" loading="lazy" decoding="async">
+              </picture>
+            </span>
             <span class="photography__label link link--arrow">View photo 2 on Instagram</span>
           </a>
           <a class="photography__post" href="https://www.instagram.com/p/C-VdwiQsGk5/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview" aria-hidden="true"><span>03</span></span>
+            <span class="photography__preview">
+              <picture>
+                <source srcset="images/photography/photo-3-360.webp 360w, images/photography/photo-3-720.webp 720w,
+                    images/photography/photo-3.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                <img class="photography__image" src="images/photography/photo-3-720.jpg"
+                  srcset="images/photography/photo-3-360.jpg 360w, images/photography/photo-3-720.jpg 720w,
+                    images/photography/photo-3.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" alt="A cobblestone street lined with colourful houses" width="1080"
+                  height="1350" loading="lazy" decoding="async">
+              </picture>
+            </span>
             <span class="photography__label link link--arrow">View photo 3 on Instagram</span>
           </a>
           <a class="photography__post" href="https://www.instagram.com/p/DAEUqS7sVkz/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview" aria-hidden="true"><span>04</span></span>
+            <span class="photography__preview">
+              <picture>
+                <source srcset="images/photography/photo-4-360.webp 360w, images/photography/photo-4-720.webp 720w,
+                    images/photography/photo-4.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                <img class="photography__image" src="images/photography/photo-4-720.jpg"
+                  srcset="images/photography/photo-4-360.jpg 360w, images/photography/photo-4-720.jpg 720w,
+                    images/photography/photo-4.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
+                    (max-width: 900px) 45vw, 340px" alt="Two tennis players walking across a court during the Olympics"
+                  width="1080" height="1080" loading="lazy" decoding="async">
+              </picture>
+            </span>
             <span class="photography__label link link--arrow">View photo 4 on Instagram</span>
           </a>
         </div>
@@ -296,6 +404,11 @@
             <span class="contact__label">LinkedIn</span>
             <a class="link link--arrow contact__link"
               href="https://linkedin.com/in/andjelkadzida">linkedin.com/in/andjelkadzida</a>
+          </div>
+          <div class="contact__row">
+            <span class="contact__label">GitHub</span>
+            <a class="link link--arrow contact__link"
+              href="https://github.com/andjelkadzida">github.com/andjelkadzida</a>
           </div>
         </div>
       </section>

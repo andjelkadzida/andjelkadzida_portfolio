@@ -12,6 +12,7 @@ import { CopyButton } from './features/contact/CopyButton.js';
 import { renderGreeting } from './features/hero/Greeting.js';
 import { Typewriter } from './features/hero/Typewriter.js';
 import { registerKeyboardShortcuts } from './features/keyboard-shortcuts.js';
+import { registerMobileMenu } from './features/MobileMenu.js';
 import { CommandRegistry } from './features/terminal/CommandRegistry.js';
 import { registerCommands } from './features/terminal/commands.js';
 import { Terminal } from './features/terminal/Terminal.js';
@@ -49,6 +50,7 @@ function start() {
   terminal.execute('help', { recordHistory: false });
 
   document.querySelectorAll('[data-copy]').forEach((button) => new CopyButton(button));
+  registerMobileMenu();
   registerKeyboardShortcuts();
 }
 
