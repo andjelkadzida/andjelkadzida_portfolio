@@ -477,6 +477,36 @@
   .chess__square { font-size: clamp(20px, 7vw, 28px); }
 }
 
+/* ---------- Photography ---------- */
+.photography__intro {
+  max-width: 680px;
+}
+
+.photography__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.photography__post {
+  min-width: 0;
+}
+
+.photography__post iframe {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: #fff;
+}
+
+.photography__post .link {
+  font-size: 13px;
+}
+
 /* ---------- Contact ---------- */
 .contact__headline {
   margin-top: 8px;

@@ -5,7 +5,6 @@ const FILES = 'abcdefgh';
 const SQUARES = 64;
 // Forces the text glyph where a platform would draw a chess piece as emoji.
 const TEXT_PRESENTATION = '︎';
-const PROMPT = 'White to move, mate in one. Tap the square where the mating piece lands.';
 const WRONG = 'Not that one. Try another square.';
 
 /** Draws a ChessGame and turns clicks into calls on it. */
@@ -51,11 +50,19 @@ export class ChessBoardView {
   render() {
     const game = this.#game;
     const position = game.position;
+    const focusedSquare = this.#board.contains(document.activeElement)
+      ? document.activeElement.dataset.square : null;
     const squares = Array.from({ length: SQUARES }, (_, index) => this.#renderSquare(index, position[index]));
 
     this.#board.replaceChildren(...squares);
+    if (focusedSquare !== null) {
+      this.#board.querySelector(`[data-square="${focusedSquare}"]`).focus({ preventScroll: true });
+    }
     this.#title.textContent = `Chess [${game.number}/${game.total}]`;
-    this.#message.textContent = game.isSolved ? `Solved! ${game.solution}` : game.hasGuessed ? WRONG : PROMPT;
+    const prompt = `${game.hasProgress ? 'Correct! Black replied. ' : ''}White to move, mate in ${game.movesRemaining} ${game.movesRemaining === 1 ? 'move' : 'moves'}. Tap the destination square.`;
+    this.#message.textContent = game.isSolved
+      ? `Solved! ${game.solution} Next puzzle in 5 seconds.`
+      : game.hasGuessed ? WRONG : prompt;
     this.#tally.textContent = `Solved this session: ${game.solvedCount}/${game.total}`;
     this.#hintButton.hidden = game.isSolved;
   }

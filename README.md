@@ -84,9 +84,18 @@ Up/Down browse this session's command history. Use Alt+Shift+P, A, C or T to
 jump to Projects, About, Contact or the terminal, respectively. Shortcuts do
 not run while editing a form field.
 
-Chess puzzles can be filtered by difficulty. Each is mate in one; select the
-destination square to see an explanation. Solved counts last for the session
-and follow the selected filter.
+Chess puzzles can be filtered by difficulty. Find mate in one, two or three
+moves by selecting the destination square for each White move; Black's forced reply is
+played automatically. A solved puzzle shows an explanation before the next
+puzzle in the selected difficulty loads five seconds later. The Next puzzle
+button also advances immediately. Solved counts last for the session and
+follow the selected filter.
+
+Photography features four selected Instagram posts and a link to
+`@photography_by_andjelka`. The lazy-loaded embeds need access to Instagram;
+each has a direct post link if the embed is unavailable.
+
+Run the chess state tests with `node --test tests/chess.test.mjs` (Node.js 22+).
 
 ## Code scanning
 
