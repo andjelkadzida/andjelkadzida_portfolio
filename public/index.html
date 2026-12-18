@@ -68,6 +68,7 @@
       <nav class="site-nav" aria-label="Main">
         <a class="link link--arrow" href="#projects">Projects</a>
         <a class="link link--arrow" href="#about">About</a>
+        <a class="link link--arrow" href="#photography">Photography</a>
         <a class="link link--arrow" href="#contact">Contact</a>
       </nav>
       <div class="theme-switcher" role="group" aria-label="Theme" data-theme-switcher>
@@ -230,7 +231,7 @@
           is available without it.</p>
         <div data-chess-ui hidden>
           <div class="chess__toolbar">
-            <span class="chess__eyebrow"><span class="accent">$</span> mate --in=1</span>
+            <span class="chess__eyebrow"><span class="accent">$</span> chess --puzzles</span>
             <label class="chess__difficulty" for="chess-difficulty">Difficulty
               <select id="chess-difficulty" class="chess__select" data-chess-difficulty>
                 <option value="all">All puzzles</option>
@@ -246,9 +247,38 @@
             <p class="chess__tally" data-chess-tally></p>
             <div class="chess__actions">
               <button type="button" class="chip" data-chess-hint>Hint</button>
+              <button type="button" class="chip" data-chess-advance hidden aria-pressed="false">Pause auto-advance</button>
               <button type="button" class="chip" data-chess-next>Next puzzle</button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="photography" class="pane col-12">
+        <h2 class="pane__title">Photography</h2>
+        <p class="photography__intro">Away from the keyboard, I enjoy amateur photography. Here are a few photos
+          from my Instagram.</p>
+        <div class="photography__gallery">
+          <a class="photography__post" href="https://www.instagram.com/p/DIb6Btmonrb/" target="_blank" rel="noopener noreferrer">
+            <span class="photography__preview" aria-hidden="true"><span>01</span></span>
+            <span class="photography__label link link--arrow">View photo 1 on Instagram</span>
+          </a>
+          <a class="photography__post" href="https://www.instagram.com/p/DDm4gU_s47L/" target="_blank" rel="noopener noreferrer">
+            <span class="photography__preview" aria-hidden="true"><span>02</span></span>
+            <span class="photography__label link link--arrow">View photo 2 on Instagram</span>
+          </a>
+          <a class="photography__post" href="https://www.instagram.com/p/C-VdwiQsGk5/" target="_blank" rel="noopener noreferrer">
+            <span class="photography__preview" aria-hidden="true"><span>03</span></span>
+            <span class="photography__label link link--arrow">View photo 3 on Instagram</span>
+          </a>
+          <a class="photography__post" href="https://www.instagram.com/p/DAEUqS7sVkz/" target="_blank" rel="noopener noreferrer">
+            <span class="photography__preview" aria-hidden="true"><span>04</span></span>
+            <span class="photography__label link link--arrow">View photo 4 on Instagram</span>
+          </a>
+        </div>
+        <div class="pane__footer">
+          <a class="link link--arrow" href="https://www.instagram.com/photography_by_andjelka/">More on Instagram:
+            @photography_by_andjelka</a>
         </div>
       </section>
 
