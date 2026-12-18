@@ -20,4 +20,6 @@ export const STACK = Object.freeze([
 export const CONTACT = Object.freeze([
   { label: 'andjelkadzida@gmail.com', href: 'mailto:andjelkadzida@gmail.com' },
   { label: 'linkedin.com/in/andjelkadzida', href: 'https://linkedin.com/in/andjelkadzida' },
+  { label: 'github.com/andjelkadzida', href: 'https://github.com/andjelkadzida' },
+  { label: 'View résumé', href: 'resume.html' },
 ]);

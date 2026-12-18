@@ -11,11 +11,16 @@ public/                      The published site
   index.html                 Page content and structure only
   favicon.svg
   og-image.png               Social sharing preview
+  images/photography/        Selected photography thumbnails
+  images/projects/           Project icons and previews
+  projects/                  Project case-study pages
+  resume.html                Print-friendly résumé
   fonts/                     Self-hosted fonts and their OFL license
   css/
     base.css                 Design tokens, the three themes, element defaults
     layout.css               Page shell, grid, header and footer
     components.css           Reusable components, then one block per pane
+    detail.css               Shared case-study and résumé layout
   js/
     main.js                  Composition root: creates and wires everything
     theme-boot.js            Tiny blocking script that sets the theme before first paint
@@ -26,6 +31,7 @@ public/                      The published site
     utils/dom.js             DOM and media-query helpers
     features/
       keyboard-shortcuts.js  Keyboard navigation between sections and the terminal
+      MobileMenu.js          Accessible compact-navigation toggle
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
       terminal/              Terminal (view), CommandRegistry, commands
@@ -92,9 +98,15 @@ can pause or resume that countdown. The Next puzzle button advances immediately.
 Hints mark both the piece's current square and its destination. Solved counts last for the session and
 follow the selected filter.
 
-Photography features four selected Instagram post links and a link to
-`@photography_by_andjelka`. Lightweight visual cards avoid loading Instagram
-embeds; each card opens the original post.
+Photography features four selected images, linked to their Instagram posts,
+and a link to `@photography_by_andjelka`. Images are served locally so the
+gallery does not depend on Instagram embeds. Responsive WebP variants with JPEG
+fallbacks reduce mobile downloads, and the gallery uses a masonry layout without
+cropping.
+
+Projects are linked to factual case-study pages and include official product
+previews. The résumé page is print-friendly and can be saved as a PDF from the
+browser's print dialog.
 
 Run the chess state tests with `node --test tests/chess.test.mjs` (Node.js 22+).
 
