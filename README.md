@@ -14,7 +14,6 @@ public/                      The published site
   images/photography/        Selected photography thumbnails
   images/projects/           Project icons and previews
   projects/                  Project case-study pages
-  resume.html                Print-friendly résumé
   fonts/                     Self-hosted fonts and their OFL license
   css/
     base.css                 Design tokens, the three themes, element defaults
