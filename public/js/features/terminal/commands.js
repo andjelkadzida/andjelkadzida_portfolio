@@ -10,9 +10,10 @@ const link = ({ label, href }) => ({ text: label, href });
  * each one can be tested on its own.
  *
  * @param {import('./CommandRegistry.js').CommandRegistry} registry
- * @param {{content: object, themeManager: object, chess: object, clear: () => void, focusChess: () => void}} services
+ * @param {{content: object, messages: object, themeManager: object, chess: object, clear: () => void, focusChess: () => void}} services
  */
-export function registerCommands(registry, { content, themeManager, chess, clear, focusChess }) {
+export function registerCommands(registry, { content, messages, themeManager, chess, clear, focusChess }) {
+  const describe = messages.describe;
   registry
     .register({
       name: 'help',
@@ -20,65 +21,65 @@ export function registerCommands(registry, { content, themeManager, chess, clear
     })
     .register({
       name: 'whoami',
-      description: 'who I am',
+      description: describe.whoami,
       run: () => [text(content.PROFILE.summary)],
     })
     .register({
       name: 'projects',
       aliases: ['ls'],
-      description: 'apps and packages I built',
+      description: describe.projects,
       run: () => content.PROJECTS.map(link),
     })
     .register({
       name: 'stack',
-      description: 'what I work with',
+      description: describe.stack,
       run: () => content.STACK.map(text),
     })
     .register({
       name: 'contact',
       aliases: ['email'],
-      description: 'how to reach me',
+      description: describe.contact,
       run: () => content.CONTACT.map(link),
     })
     .register({
       name: 'theme',
-      description: `switch colours (${THEMES.join(', ')})`,
+      description: describe.theme(THEMES.join(', ')),
       run: ([requested]) => {
         const theme = themeManager.set(requested) ? requested : themeManager.cycle();
-        return [text(`Theme set to ${theme}.`)];
+        return [text(messages.themeSet(messages.themes[theme] ?? theme))];
       },
     })
     .register({
       name: 'chess',
-      description: 'jump to the puzzle',
+      description: describe.chess,
       run: () => {
         focusChess();
-        return [text('White to move. Good luck.')];
+        return [text(messages.chess)];
       },
     })
     .register({
       name: 'puzzle',
-      description: 'load another chess puzzle',
+      description: describe.puzzle,
       run: () => {
         chess.next();
         focusChess();
-        return [text('New puzzle loaded. White to move.')];
+        return [text(messages.puzzle)];
       },
     })
     .register({
       name: 'clear',
-      description: 'clear the screen',
+      description: describe.clear,
       run: () => {
         clear();
         return null;
       },
     })
     // Unlisted extras.
-    .register({ name: 'date', run: () => [text(new Date().toString())] })
-    .register({ name: 'sudo', run: () => [text('Permission denied. Emailing me works better.')] })
+    .register({ name: 'date', run: () => [text(messages.date(new Date()))] })
+    .register({ name: 'sudo', run: () => [text(messages.sudo)] })
     .register({
       name: 'hello',
       aliases: ['hi', 'hey'],
-      run: () => [text('Hey! Type contact if you want to say more than that.')],
+      run: () => [text(messages.hello)],
     });
 }

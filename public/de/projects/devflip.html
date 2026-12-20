@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de" data-theme="night">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevFlip for Salesforce, Fallstudie: Ein Tastenkürzel bereitet eine Salesforce-Org für die Entwicklung vor.">
+  <title>DevFlip for Salesforce – Fallstudie | Anđelka Džida</title>
+  <link rel="canonical" href="https://andjelkadzida.dev/de/projects/devflip">
+  <link rel="alternate" hreflang="en" href="https://andjelkadzida.dev/projects/devflip">
+  <link rel="alternate" hreflang="sr-Latn" href="https://andjelkadzida.dev/sr/projects/devflip">
+  <link rel="alternate" hreflang="de" href="https://andjelkadzida.dev/de/projects/devflip">
+  <link rel="alternate" hreflang="x-default" href="https://andjelkadzida.dev/projects/devflip">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/detail.css">
+  <script src="../../js/theme-boot.js"></script>
+</head>
+
+<body>
+  <div class="detail-page">
+    <header class="detail-header">
+      <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
+      <a class="link link--arrow" href="../index.html#projects">Zurück zu den Projekten</a>
+      <nav class="language-switcher" aria-label="Sprache">
+        <span class="muted">Sprache:</span>
+        <a class="language-switcher__option" href="../../projects/devflip.html" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a class="language-switcher__option" href="../../sr/projects/devflip.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+        <a class="language-switcher__option" href="devflip.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
+      </nav>
+    </header>
+    <main>
+      <section class="detail-hero">
+        <p class="detail-eyebrow">$ project --devflip</p>
+        <picture>
+          <source srcset="../../images/projects/devflip.webp" type="image/webp">
+          <img class="detail-image" src="../../images/projects/devflip.png" alt="DevFlip-Symbol" width="300" height="300">
+        </picture>
+        <h1 class="display detail-title">DevFlip for Salesforce</h1>
+        <p class="detail-lead">Eine Browser-Erweiterung, die eine Salesforce-Org mit einem Tastenkürzel für die Entwicklung vorbereitet: Strg+Umschalt+9, auf dem Mac ⌘+Umschalt+9.</p>
+        <div class="detail-actions">
+          <a class="button button--primary"
+            href="https://chromewebstore.google.com/detail/devflip-for-salesforce/amkhlhlkmfhnphokpmkegfeoegomfoic">Chrome
+            Web Store</a>
+          <a class="button button--secondary"
+            href="https://addons.mozilla.org/en-US/firefox/addon/devflip-for-salesforce/">Firefox Add-ons</a>
+          <a class="button button--secondary"
+            href="https://apps.apple.com/rs/app/devflip-for-salesforce/id6844757830?mt=12">Mac App Store</a>
+          <a class="button button--secondary" href="https://github.com/andjelkadzida/DevFlip">GitHub</a>
+        </div>
+      </section>
+      <div class="detail-grid">
+        <section class="detail-card">
+          <h2>Problem</h2>
+          <p>Jede neue Sandbox, Scratch-Org oder Developer-Org braucht dieselben Setup-Änderungen, bevor die eigentliche Entwicklung beginnen kann, verteilt auf drei verschiedene Setup-Seiten. Seit Winter ’27 ist die Developer Console außerdem standardmäßig ausgeblendet.</p>
+        </section>
+        <section class="detail-card">
+          <h2>Ansatz</h2>
+          <p>Die bereits im Browser geöffnete Salesforce-Sitzung wird wiederverwendet, also ohne zusätzliche Anmeldung und ohne CLI. DevFlip ruft nur die APIs dieser Org auf und sendet nichts woandershin.</p>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Was ein Tastenkürzel erledigt</h2>
+          <ul class="detail-list">
+            <li>Aktiviert die Developer Console, sodass sie wieder im Zahnradmenü erscheint</li>
+            <li>Deaktiviert „Store Only Aggregated Code Coverage“, sodass die Abdeckung wieder für jede Klasse angezeigt wird</li>
+            <li>Deaktiviert Lightning Web Security für Lightning-Webkomponenten und Aura-Komponenten</li>
+            <li>Prüft zuerst jede Einstellung, überspringt bereits gesetzte und zeigt dann das Ergebnis auf der Seite an</li>
+          </ul>
+        </section>
+        <section class="detail-card">
+          <h2>Unter der Haube</h2>
+          <p>Codeabdeckung und LWS werden über ein Metadata-API-Deployment geändert, das nur diese Felder berührt. Für die Developer Console, die keine dokumentierte API hat, dient ein Setup-Tab im Hintergrund, der danach immer geschlossen wird. Die Prüfungen laufen parallel, und Abfragen pro Org werden zwischengespeichert.</p>
+        </section>
+        <section class="detail-card">
+          <h2>Eine Codebasis, jeder Browser</h2>
+          <p>Eine einzige getaggte Manifest-V3-Quelle und ein Node-Build ohne Abhängigkeiten erzeugen Pakete für Chrome, Edge, Firefox und Safari. Eine integrierte Demo mit simulierter Org lässt alle es ohne Salesforce ausprobieren.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

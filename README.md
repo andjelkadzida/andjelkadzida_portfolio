@@ -15,6 +15,7 @@ public/                      The published site
   images/photography/        Selected photography thumbnails
   images/projects/           Project icons and previews
   projects/                  Project case-study pages
+  sr/, de/                   Serbian and German copies of every page (same structure)
   fonts/                     Self-hosted fonts and their OFL license
   css/
     base.css                 Design tokens, the three themes, element defaults
@@ -24,7 +25,8 @@ public/                      The published site
   js/
     main.js                  Composition root: creates and wires everything
     theme-boot.js            Tiny blocking script that sets the theme before first paint
-    config/content.js        Text and links used by the interactive features
+    config/content.js        Terminal text and links, per language
+    config/messages.js       Interface text (terminal, chess, greeting), per language
     core/
       EventBus.js            Singleton publish/subscribe hub
       SafeStorage.js         Singleton localStorage wrapper that never throws
@@ -35,7 +37,8 @@ public/                      The published site
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
       terminal/              Terminal (view), CommandRegistry, commands
-      chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data)
+      chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data),
+                             puzzle-translations (Serbian and German solutions)
       contact/               CopyButton
 ```
 
@@ -61,12 +64,27 @@ public/                      The published site
 - **Observer.** State owners emit events (`theme:changed`, `chess:changed`) on
   the bus and views re-render in response.
 
+## Languages
+
+The site is in English, Serbian (Latin script) and German. English pages sit at
+the root; the translations live in `public/sr/` and `public/de/` with the same
+file names, so `/projects/vapp` is `/sr/projects/vapp` and `/de/projects/vapp`.
+Every page has a language switcher in its header, `hreflang` links to the other
+two versions, and its own canonical URL. The sitemap lists all of them.
+
+The interactive features read `<html lang>` and pick their text from
+`config/messages.js`, `config/content.js` and `chess/puzzle-translations.js`.
+`tests/i18n.test.mjs` fails if a language is missing a key or a puzzle solution.
+
+When you change text on an English page, make the same change in the `sr/` and
+`de/` copies.
+
 ## Common changes
 
 | To change                                                   | Edit                                                                                                                                                       |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Page text, projects, links                                  | `public/index.html`                                                                                                                                        |
-| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js`                                                                                                                              |
+| Page text, projects, links                                  | `public/index.html`, `public/sr/index.html` and `public/de/index.html`                                                                                     |
+| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js` (all three languages)                                                                                                        |
 | Add a terminal command                                      | `public/js/features/terminal/commands.js`                                                                                                                  |
 | Add a chess puzzle                                          | `public/js/features/chess/puzzles.js`                                                                                                                      |
 | Colours or add a theme                                      | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
@@ -108,7 +126,7 @@ the main navigation links to.
 Projects are linked to factual case-study pages and include official product
 previews.
 
-Run the chess state tests with `node --test tests/chess.test.mjs` (Node.js 22+).
+Run the tests with `node --test tests/*.test.mjs` (Node.js 22+).
 
 ## Code scanning
 

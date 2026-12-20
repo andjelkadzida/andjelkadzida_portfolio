@@ -174,6 +174,28 @@
   color: var(--acc);
 }
 
+/* ---------- Language switcher ---------- */
+.language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  font-size: 14px;
+}
+
+.language-switcher__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 4px;
+  color: var(--mut);
+}
+
+.language-switcher__option:hover,
+.language-switcher__option[aria-current="page"] {
+  color: var(--acc);
+}
+
 /* ---------- Hero ---------- */
 .hero__name {
   margin: 12px 0 0;
@@ -408,6 +430,12 @@
 .facts__row dt {
   flex: 0 0 64px;
   color: var(--mut);
+}
+
+/* Serbian and German labels are longer. */
+:lang(sr) .facts__row dt,
+:lang(de) .facts__row dt {
+  flex-basis: 88px;
 }
 
 .facts__row dd {
