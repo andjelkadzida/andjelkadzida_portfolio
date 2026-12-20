@@ -6,6 +6,30 @@ import { PIECE_NAMES, PUZZLES } from './puzzles.js';
  * K king, D queen, T rook, L bishop, S knight.
  */
 const SOLUTIONS = Object.freeze({
+  sr: Object.freeze([
+    'Ta8#: top kontroliše poslednji red, a crni pešaci zatvaraju kralju put za bekstvo.',
+    'Sf7#: skakač daje šah kralju, kome sopstveni top i pešaci zatvaraju sva polja za bekstvo. Ovo je ugušeni mat.',
+    'Tb8#: jedan top daje šah po osmom redu, a drugi kontroliše sedmi red, pa kralj nema kuda.',
+    'Dg7#: dama daje šah i pokriva polja za bekstvo; lovac štiti damu od uzimanja.',
+    'Tg8#: top daje šah i pokriva g7, a skakač štiti topa i kontroliše h7. Ovo je arapski mat.',
+    'g7#: pešak daje šah kralju na h8, beli kralj ga štiti, a crne figure same zatvaraju preostala polja.',
+    'Dg7#: dama daje šah i pokriva polja za bekstvo, a beli kralj štiti damu.',
+    'Th1#: top daje šah po h-liniji; lovac kontroliše g8, a beli kralj g7.',
+    'Dg7#: dama napada g7, a štiti je lovac.',
+    'Sf7#: mat skakačem podržava lovac, a crne figure same zatvaraju kralja.',
+    'Da8#: dama daje šah po a-liniji, a kralj pokriva polja za bekstvo na b-liniji.',
+    'Th2#: top daje šah po h-liniji, a kralj kontroliše susedna polja na g-liniji.',
+    'Tf8#: top daje šah po poslednjem redu, a kralj pokriva a7 i b7.',
+    'La3#: lovci i kralj zajedno pokrivaju sva polja za bekstvo.',
+    'Lb3#: lovac daje šah po dijagonali, a skakač i kralj pokrivaju polja za bekstvo.',
+    'Ta5#: top daje šah po a-liniji, a kralj kontroliše polja za bekstvo na b-liniji.',
+    'Sf6+ Kh8 Tg8#: skakač tera kralja u ugao, a zatim štiti topa na g8.',
+    'Th1+ Th2 Txh2#: crni mora da se zakloni od šaha, ali top uzima tu figuru i daje mat.',
+    'Le4+ Ka1 Ld4#: lovci zajedno zarobljavaju kralja u uglu.',
+    'Sc2+ Ka2 Ld5#: skakač tera kralja napred, a zatim lovac daje mat.',
+    'Sd5+ Ka2 Sb4+ Ka1 Ta3#: skakač tera kralja u ugao, a onda top daje mat.',
+    'Dd8+ Te8 Df6+ Kg8 Dg7#: pošto se crni zakloni od prvog šaha, dama i kralj završavaju napad.',
+  ]),
   de: Object.freeze([
     'Ta8#: Der Turm beherrscht die Grundreihe, und die schwarzen Bauern versperren dem König die Flucht.',
     'Sf7#: Der Springer gibt Schach, und der eigene Turm und die Bauern versperren dem König jedes Fluchtfeld. Das ist ein ersticktes Matt.',
@@ -34,6 +58,10 @@ const SOLUTIONS = Object.freeze({
 
 const PIECE_NAMES_BY_LANGUAGE = Object.freeze({
   en: PIECE_NAMES,
+  sr: Object.freeze({
+    '♚': 'crni kralj', '♟': 'crni pešak', '♜': 'crni top', '♝': 'crni lovac',
+    '♔': 'beli kralj', '♕': 'bela dama', '♖': 'beli top', '♗': 'beli lovac', '♘': 'beli skakač', '♙': 'beli pešak',
+  }),
   de: Object.freeze({
     '♚': 'schwarzer König', '♟': 'schwarzer Bauer', '♜': 'schwarzer Turm', '♝': 'schwarzer Läufer',
     '♔': 'weißer König', '♕': 'weiße Dame', '♖': 'weißer Turm', '♗': 'weißer Läufer', '♘': 'weißer Springer', '♙': 'weißer Bauer',

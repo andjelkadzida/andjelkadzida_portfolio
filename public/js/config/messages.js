@@ -3,7 +3,7 @@
  * Every language must define the same keys; tests/i18n.test.mjs checks this.
  */
 
-export const LANGUAGES = Object.freeze(['en', 'de']);
+export const LANGUAGES = Object.freeze(['en', 'sr', 'de']);
 export const DEFAULT_LANGUAGE = 'en';
 
 /** Reads the page language from <html lang>, e.g. "sr-Latn" gives "sr". */
@@ -47,6 +47,42 @@ export const MESSAGES = Object.freeze({
       tally: (solved, total) => `Solved this session: ${solved}/${total}`,
       pause: 'Pause auto-advance',
       resume: 'Resume auto-advance',
+    }),
+  }),
+  sr: Object.freeze({
+    languageHint: Object.freeze({ available: 'Ova stranica postoji i na srpskom.', switch: 'Pređi na srpski', close: 'Zatvori' }),
+    greetings: Object.freeze({ night: 'Zdravo, noćna ptico!', morning: 'Dobro jutro!', afternoon: 'Dobar dan!', evening: 'Dobro veče!' }),
+    copied: 'Kopirano',
+    themes: Object.freeze({ night: 'noć', day: 'dan', forest: 'šuma' }),
+    terminal: Object.freeze({
+      notFound: (name) => `Komanda nije pronađena: ${name}. Ukucaj help.`,
+      suggestions: (names) => `Predlozi: ${names}`,
+      describe: Object.freeze({
+        whoami: 'ko sam ja',
+        projects: 'aplikacije i paketi koje sam napravila',
+        stack: 'sa čim radim',
+        contact: 'kako da me kontaktiraš',
+        theme: (names) => `promeni boje (${names})`,
+        chess: 'idi na šahovski zadatak',
+        puzzle: 'učitaj novi šahovski zadatak',
+        clear: 'očisti ekran',
+      }),
+      themeSet: (theme) => `Tema je promenjena: ${theme}.`,
+      chess: 'Beli je na potezu. Srećno!',
+      puzzle: 'Novi zadatak je učitan. Beli je na potezu.',
+      sudo: 'Pristup odbijen. Bolje mi pošalji mejl.',
+      hello: 'Zdravo! Ukucaj contact ako želiš da kažeš nešto više.',
+      date: (date) => date.toLocaleString('sr-Latn-RS', { dateStyle: 'full', timeStyle: 'long' }),
+    }),
+    chess: Object.freeze({
+      title: (number, total) => `Šah [${number}/${total}]`,
+      progress: 'Tačno! Crni je odgovorio. ',
+      prompt: (moves) => `Beli je na potezu, mat u ${moves} ${moves === 1 ? 'potez' : 'poteza'}. Dodirni ciljno polje.`,
+      solved: (solution) => `Rešeno! ${solution} Sledeći zadatak za 5 sekundi.`,
+      wrong: 'Nije to. Probaj drugo polje.',
+      tally: (solved, total) => `Rešeno u ovoj sesiji: ${solved}/${total}`,
+      pause: 'Pauziraj automatski prelaz',
+      resume: 'Nastavi automatski prelaz',
     }),
   }),
   de: Object.freeze({
