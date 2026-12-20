@@ -99,39 +99,6 @@
   border-radius: var(--radius);
 }
 
-.resume-section {
-  margin-top: 20px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.resume-section h2 {
-  margin: 0 0 14px;
-  color: var(--acc);
-  font-size: 16px;
-}
-
-.resume-entry + .resume-entry {
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px dashed var(--line);
-}
-
-.resume-entry h3 {
-  margin: 0;
-  font-size: 20px;
-}
-
-.resume-entry p {
-  margin: 6px 0 0;
-}
-
-.resume-meta {
-  color: var(--mut);
-  font-size: 14px;
-}
-
 @media (max-width: 680px) {
   .detail-page { padding-inline: 12px; }
   .detail-grid { grid-template-columns: 1fr; }
@@ -151,8 +118,7 @@
     display: none;
   }
   .detail-page { max-width: none; padding: 0; }
-  .detail-hero,
-  .resume-section {
+  .detail-hero {
     border: 0;
     break-inside: avoid;
   }
