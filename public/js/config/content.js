@@ -45,8 +45,8 @@ export const CONTENT = Object.freeze({
   }),
   sr: Object.freeze({
     PROFILE: Object.freeze({
-      summary: 'Anđelka Džida. Softverski inženjer, trenutno radim kao Salesforce Developer.',
-      typingPhrases: ['Salesforce Developer', 'Programer mobilnih aplikacija', 'Uvek učim nešto novo'],
+      summary: 'Anđelka Džida. Softver inženjer, trenutno radim kao Salesforce Developer.',
+      typingPhrases: ['Salesforce Developer', 'Mobile developer', 'Uvek učim nešto novo'],
     }),
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: priprema Salesforce orga za razvoj jednom prečicom (Chrome, Firefox, Safari)', href: LINKS.devflip },
