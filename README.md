@@ -9,6 +9,7 @@ framework, no build step. Whatever is in `public/` is what gets served.
 wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
+  photography.html           Photography gallery page (served at /photography)
   favicon.svg
   og-image.png               Social sharing preview
   images/photography/        Selected photography thumbnails
@@ -19,7 +20,7 @@ public/                      The published site
     base.css                 Design tokens, the three themes, element defaults
     layout.css               Page shell, grid, header and footer
     components.css           Reusable components, then one block per pane
-    detail.css               Shared case-study and résumé layout
+    detail.css               Shared case-study and photography-page layout
   js/
     main.js                  Composition root: creates and wires everything
     theme-boot.js            Tiny blocking script that sets the theme before first paint
@@ -101,11 +102,11 @@ Photography features four selected images, linked to their Instagram posts,
 and a link to `@photography_by_andjelka`. Images are served locally so the
 gallery does not depend on Instagram embeds. Responsive WebP variants with JPEG
 fallbacks reduce mobile downloads, and the gallery uses a masonry layout without
-cropping.
+cropping. The same photos appear larger on the dedicated photography page, which
+the main navigation links to.
 
 Projects are linked to factual case-study pages and include official product
-previews. The résumé page is print-friendly and can be saved as a PDF from the
-browser's print dialog.
+previews.
 
 Run the chess state tests with `node --test tests/chess.test.mjs` (Node.js 22+).
 
