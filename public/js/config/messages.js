@@ -3,7 +3,7 @@
  * Every language must define the same keys; tests/i18n.test.mjs checks this.
  */
 
-export const LANGUAGES = Object.freeze(['en']);
+export const LANGUAGES = Object.freeze(['en', 'de']);
 export const DEFAULT_LANGUAGE = 'en';
 
 /** Reads the page language from <html lang>, e.g. "sr-Latn" gives "sr". */
@@ -47,6 +47,42 @@ export const MESSAGES = Object.freeze({
       tally: (solved, total) => `Solved this session: ${solved}/${total}`,
       pause: 'Pause auto-advance',
       resume: 'Resume auto-advance',
+    }),
+  }),
+  de: Object.freeze({
+    languageHint: Object.freeze({ available: 'Diese Seite gibt es auch auf Deutsch.', switch: 'Auf Deutsch lesen', close: 'Schließen' }),
+    greetings: Object.freeze({ night: 'Hallo, Nachteule!', morning: 'Guten Morgen!', afternoon: 'Guten Tag!', evening: 'Guten Abend!' }),
+    copied: 'Kopiert',
+    themes: Object.freeze({ night: 'Nacht', day: 'Tag', forest: 'Wald' }),
+    terminal: Object.freeze({
+      notFound: (name) => `Befehl nicht gefunden: ${name}. Tippe help.`,
+      suggestions: (names) => `Vorschläge: ${names}`,
+      describe: Object.freeze({
+        whoami: 'wer ich bin',
+        projects: 'Apps und Pakete, die ich gebaut habe',
+        stack: 'womit ich arbeite',
+        contact: 'wie du mich erreichst',
+        theme: (names) => `Farben wechseln (${names})`,
+        chess: 'zum Schachrätsel springen',
+        puzzle: 'ein neues Schachrätsel laden',
+        clear: 'Bildschirm leeren',
+      }),
+      themeSet: (theme) => `Farbschema: ${theme}.`,
+      chess: 'Weiß am Zug. Viel Glück!',
+      puzzle: 'Neues Rätsel geladen. Weiß am Zug.',
+      sudo: 'Zugriff verweigert. Eine E-Mail an mich funktioniert besser.',
+      hello: 'Hallo! Tippe contact, wenn du mehr sagen möchtest.',
+      date: (date) => date.toLocaleString('de-DE', { dateStyle: 'full', timeStyle: 'long' }),
+    }),
+    chess: Object.freeze({
+      title: (number, total) => `Schach [${number}/${total}]`,
+      progress: 'Richtig! Schwarz hat geantwortet. ',
+      prompt: (moves) => `Weiß am Zug, Matt in ${moves} ${moves === 1 ? 'Zug' : 'Zügen'}. Tippe auf das Zielfeld.`,
+      solved: (solution) => `Gelöst! ${solution} Nächstes Rätsel in 5 Sekunden.`,
+      wrong: 'Das ist es nicht. Versuch ein anderes Feld.',
+      tally: (solved, total) => `In dieser Sitzung gelöst: ${solved}/${total}`,
+      pause: 'Automatisch weiter: Pause',
+      resume: 'Automatisch weiter: fortsetzen',
     }),
   }),
 });
