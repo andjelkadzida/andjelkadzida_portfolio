@@ -36,6 +36,9 @@
   margin-top: 16px;
   padding-top: 8px;
   border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
 }
 
 .pane__footer--tight {
