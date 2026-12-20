@@ -43,6 +43,20 @@ export const CONTENT = Object.freeze({
     STACK: stackLines(['Daily', 'Also', 'Fun']),
     CONTACT,
   }),
+  sr: Object.freeze({
+    PROFILE: Object.freeze({
+      summary: 'Anđelka Džida. Softverska inženjerka, trenutno radim kao Salesforce Developer.',
+      typingPhrases: ['Salesforce Developer', 'Programerka mobilnih aplikacija', 'Uvek učim nešto novo'],
+    }),
+    PROJECTS: Object.freeze([
+      { label: 'DevFlip for Salesforce: priprema Salesforce orga za razvoj jednom prečicom (Chrome, Firefox, Safari)', href: LINKS.devflip },
+      { label: 'fluent_tts: Flutter plugin za pretvaranje teksta u govor', href: LINKS.fluentTts },
+      { label: 'VApp: turistički vodič kroz Valjevo (Android, iOS)', href: LINKS.vapp },
+      { label: 'Kviz, pliz!: kviz igra (Android)', href: LINKS.kvizPliz },
+    ]),
+    STACK: stackLines(['Svakodnevno', 'Takođe', 'Iz hobija']),
+    CONTACT,
+  }),
   de: Object.freeze({
     PROFILE: Object.freeze({
       summary: 'Anđelka Džida. Softwareentwicklerin, derzeit als Salesforce Developer tätig.',
