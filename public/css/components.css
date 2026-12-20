@@ -10,6 +10,11 @@
   transition: border-color .2s;
 }
 
+/* A pane only as tall as its content, so a short pane beside a long one leaves no empty box. */
+.pane--fit {
+  align-self: start;
+}
+
 .pane:hover { border-color: var(--acc); }
 
 .pane--feature {
@@ -171,6 +176,28 @@
 
 .theme-switcher__option:hover,
 .theme-switcher__option[aria-pressed="true"] {
+  color: var(--acc);
+}
+
+/* ---------- Language switcher ---------- */
+.language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  font-size: 14px;
+}
+
+.language-switcher__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 4px;
+  color: var(--mut);
+}
+
+.language-switcher__option:hover,
+.language-switcher__option[aria-current="page"] {
   color: var(--acc);
 }
 
@@ -408,6 +435,12 @@
 .facts__row dt {
   flex: 0 0 64px;
   color: var(--mut);
+}
+
+/* Serbian and German labels are longer. */
+:lang(sr) .facts__row dt,
+:lang(de) .facts__row dt {
+  flex-basis: 88px;
 }
 
 .facts__row dd {
@@ -654,5 +687,26 @@
 }
 
 .contact__copy {
+  margin-left: auto;
+}
+
+/* ---------- Language hint ---------- */
+.language-hint {
+  margin: 0 0 16px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--acc);
+  border-radius: var(--radius-small);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+
+.language-hint__text {
+  margin: 0;
+}
+
+.language-hint__close {
   margin-left: auto;
 }

@@ -1,25 +1,46 @@
-/** Site content used by the interactive features. Page copy lives in index.html. */
+/**
+ * Site content used by the interactive features, one entry per language.
+ * Page copy lives in the HTML pages (index.html, sr/index.html, de/index.html).
+ */
 
-export const PROFILE = Object.freeze({
-  summary: 'Anđelka Džida. Software engineer, currently working as a Salesforce Developer.',
-  typingPhrases: ['Salesforce Developer', 'Mobile developer', 'Always learning something new'],
+const LINKS = Object.freeze({
+  devflip: 'https://chromewebstore.google.com/detail/devflip-for-salesforce/amkhlhlkmfhnphokpmkegfeoegomfoic',
+  fluentTts: 'https://pub.dev/packages/fluent_tts',
+  vapp: 'https://play.google.com/store/apps/details?id=com.andjelkadzida.vodic_kroz_valjevo',
+  kvizPliz: 'https://play.google.com/store/apps/details?id=andjelka.kvizpliz',
 });
 
-export const PROJECTS = Object.freeze([
-  { label: 'DevFlip for Salesforce: one-keystroke dev setup for Salesforce orgs (Chrome, Firefox, Safari)', href: 'https://chromewebstore.google.com/detail/devflip-for-salesforce/amkhlhlkmfhnphokpmkegfeoegomfoic' },
-  { label: 'fluent_tts: text-to-speech plugin for Flutter', href: 'https://pub.dev/packages/fluent_tts' },
-  { label: 'VApp: tour guide app for Valjevo (Android, iOS)', href: 'https://play.google.com/store/apps/details?id=com.andjelkadzida.vodic_kroz_valjevo' },
-  { label: 'Kviz, pliz!: quiz game (Android)', href: 'https://play.google.com/store/apps/details?id=andjelka.kvizpliz' },
-]);
-
-export const STACK = Object.freeze([
-  'Daily:  Apex, Lightning Web Components, SOQL, Flows',
-  'Also:   Java, Spring Boot, React, TypeScript',
-  'Fun:    Flutter, Dart, Android, iOS',
-]);
-
-export const CONTACT = Object.freeze([
+const CONTACT = Object.freeze([
   { label: 'andjelkadzida@gmail.com', href: 'mailto:andjelkadzida@gmail.com' },
   { label: 'linkedin.com/in/andjelkadzida', href: 'https://linkedin.com/in/andjelkadzida' },
   { label: 'github.com/andjelkadzida', href: 'https://github.com/andjelkadzida' },
 ]);
+
+const STACK_VALUES = Object.freeze([
+  'Apex, Lightning Web Components, SOQL, Flows',
+  'Java, Spring Boot, React, TypeScript',
+  'Flutter, Dart, Android, iOS',
+]);
+
+/** Lines up "Label:  value" rows the way a terminal would. */
+function stackLines(labels) {
+  const width = Math.max(...labels.map((label) => label.length)) + 3;
+  return Object.freeze(labels.map((label, index) => `${label}:`.padEnd(width) + STACK_VALUES[index]));
+}
+
+export const CONTENT = Object.freeze({
+  en: Object.freeze({
+    PROFILE: Object.freeze({
+      summary: 'Anđelka Džida. Software engineer, currently working as a Salesforce Developer.',
+      typingPhrases: ['Salesforce Developer', 'Mobile developer', 'Always learning something new'],
+    }),
+    PROJECTS: Object.freeze([
+      { label: 'DevFlip for Salesforce: one-keystroke dev setup for Salesforce orgs (Chrome, Firefox, Safari)', href: LINKS.devflip },
+      { label: 'fluent_tts: text-to-speech plugin for Flutter', href: LINKS.fluentTts },
+      { label: 'VApp: tour guide app for Valjevo (Android, iOS)', href: LINKS.vapp },
+      { label: 'Kviz, pliz!: quiz game (Android)', href: LINKS.kvizPliz },
+    ]),
+    STACK: stackLines(['Daily', 'Also', 'Fun']),
+    CONTACT,
+  }),
+});

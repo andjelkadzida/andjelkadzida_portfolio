@@ -5,7 +5,9 @@
 
   // Static site: everything in public/ is served as it is. Nothing else is published.
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    // Unknown addresses get the nearest 404.html (/sr/... gets sr/404.html) with a 404 status.
+    "not_found_handling": "404-page"
   },
 
   // Production address. The domain must be an active zone in the same Cloudflare account.

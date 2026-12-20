@@ -5,12 +5,12 @@ const FILES = 'abcdefgh';
 const SQUARES = 64;
 // Forces the text glyph where a platform would draw a chess piece as emoji.
 const TEXT_PRESENTATION = '︎';
-const WRONG = 'Not that one. Try another square.';
 
 /** Draws a ChessGame and turns clicks into calls on it. */
 export class ChessBoardView {
   #game;
   #pieceNames;
+  #messages;
   #title;
   #message;
   #board;
@@ -18,9 +18,10 @@ export class ChessBoardView {
   #hintButton;
   #advanceButton;
 
-  constructor(container, { game, bus, pieceNames }) {
+  constructor(container, { game, bus, pieceNames, messages }) {
     this.#game = game;
     this.#pieceNames = pieceNames;
+    this.#messages = messages;
     container.querySelector('[data-chess-ui]').hidden = false;
     container.querySelector('[data-chess-fallback]').hidden = true;
     this.#title = container.querySelector('[data-chess-title]');
@@ -65,15 +66,16 @@ export class ChessBoardView {
     if (focusedSquare !== null) {
       this.#board.querySelector(`[data-square="${focusedSquare}"]`).focus({ preventScroll: true });
     }
-    this.#title.textContent = `Chess [${game.number}/${game.total}]`;
-    const prompt = `${game.hasProgress ? 'Correct! Black replied. ' : ''}White to move, mate in ${game.movesRemaining} ${game.movesRemaining === 1 ? 'move' : 'moves'}. Tap the destination square.`;
+    const text = this.#messages;
+    this.#title.textContent = text.title(game.number, game.total);
+    const prompt = (game.hasProgress ? text.progress : '') + text.prompt(game.movesRemaining);
     this.#message.textContent = game.isSolved
-      ? `Solved! ${game.solution} Next puzzle in 5 seconds.`
-      : game.hasGuessed ? WRONG : prompt;
-    this.#tally.textContent = `Solved this session: ${game.solvedCount}/${game.total}`;
+      ? text.solved(game.solution)
+      : game.hasGuessed ? text.wrong : prompt;
+    this.#tally.textContent = text.tally(game.solvedCount, game.total);
     this.#hintButton.hidden = game.isSolved;
     this.#advanceButton.hidden = !game.isSolved;
-    this.#advanceButton.textContent = game.advancePaused ? 'Resume auto-advance' : 'Pause auto-advance';
+    this.#advanceButton.textContent = game.advancePaused ? text.resume : text.pause;
     this.#advanceButton.setAttribute('aria-pressed', String(game.advancePaused));
   }
 
