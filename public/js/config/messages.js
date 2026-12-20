@@ -115,7 +115,7 @@ export const MESSAGES = Object.freeze({
       progress: 'Richtig! Schwarz hat geantwortet. ',
       prompt: (moves) => `Weiß am Zug, Matt in ${moves} ${moves === 1 ? 'Zug' : 'Zügen'}. Tippe auf das Zielfeld.`,
       solved: (solution) => `Gelöst! ${solution} Nächstes Rätsel in 5 Sekunden.`,
-      wrong: 'Das ist es nicht. Versuch ein anderes Feld.',
+      wrong: 'Das ist es nicht. Versuch es mit einem anderen Feld.',
       tally: (solved, total) => `In dieser Sitzung gelöst: ${solved}/${total}`,
       pause: 'Automatisch weiter: Pause',
       resume: 'Automatisch weiter: fortsetzen',
