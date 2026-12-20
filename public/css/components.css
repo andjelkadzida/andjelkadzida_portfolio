@@ -101,7 +101,7 @@
 .chip {
   min-height: var(--tap);
   padding: 0 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: var(--radius-small);
   background: none;
   color: var(--fg);
@@ -358,26 +358,17 @@
   flex: 0 0 auto;
 }
 
-.project__icon,
-.project__visual {
+.project__icon {
   flex: 0 0 auto;
   display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
   background: var(--bg);
 }
 
-.project__icon {
-  width: 72px;
-  height: 72px;
-  object-fit: cover;
-}
-
-.project__visual {
-  width: 180px;
-  max-width: 42%;
-  height: auto;
-}
 
 .project__name {
   margin: 0;
@@ -493,7 +484,7 @@
 .chess__select {
   min-height: var(--tap);
   padding: 0 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: var(--radius-small);
   background: var(--bg);
   color: var(--fg);
@@ -641,7 +632,6 @@
 
 @media (max-width: 560px) {
   .project__heading { align-items: flex-start; }
-  .project__visual { width: 120px; }
   .project__icon { width: 60px; height: 60px; }
   .photography__gallery { column-count: 1; }
 }
