@@ -6,8 +6,8 @@ export const PROFILE = Object.freeze({
 });
 
 export const PROJECTS = Object.freeze([
-  { label: 'DevFlip for Salesforce: one-keystroke dev setup for Salesforce orgs (Chrome, Firefox, Safari)', href: 'https://chromewebstore.google.com/detail/devflip-for-salesforce/amkhlhlkmfhnphokpmkegfeoegomfoic' },
   { label: 'VApp: tour guide app for Valjevo (Android, iOS)', href: 'https://play.google.com/store/apps/details?id=com.andjelkadzida.vodic_kroz_valjevo' },
+  { label: 'DevFlip for Salesforce: one-keystroke dev setup for Salesforce orgs (Chrome, Firefox, Safari)', href: 'https://chromewebstore.google.com/detail/devflip-for-salesforce/amkhlhlkmfhnphokpmkegfeoegomfoic' },
   { label: 'fluent_tts: text-to-speech plugin for Flutter', href: 'https://pub.dev/packages/fluent_tts' },
   { label: 'Kviz, pliz!: quiz game (Android)', href: 'https://play.google.com/store/apps/details?id=andjelka.kvizpliz' },
 ]);
