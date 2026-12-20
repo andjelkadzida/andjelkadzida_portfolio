@@ -71,12 +71,11 @@ public/                      The published site
 
 ## Languages
 
-The site is in English. A translation lives in its own folder (`public/de/`,
-`public/sr/`) with the same file names as the English pages, so
-`/projects/vapp` becomes `/de/projects/vapp`. Once there are two or more
-languages, every page gets a language switcher in its header, `hreflang`
-links to its other versions, and its own canonical URL. The sitemap lists all
-of them.
+The site is in English and German. English pages sit at the root; the
+German pages live in `public/de/` with the same file names, so
+`/projects/vapp` is `/de/projects/vapp`. Every page has a language switcher
+in its header, `hreflang` links to its other version, and its own canonical
+URL. The sitemap lists all of them.
 
 The interactive features read `<html lang>` and pick their text from
 `config/messages.js`, `config/content.js` and `chess/puzzle-translations.js`.
@@ -89,7 +88,7 @@ Visitors whose browser prefers another of the site's languages see a one-line
 suggestion with a link to that version. It never redirects, and it stays hidden
 once they close it or pick a language.
 
-When you change text on an English page, make the same change in the translated copies.
+When you change text on an English page, make the same change in the `de/` copy.
 
 ## Common changes
 

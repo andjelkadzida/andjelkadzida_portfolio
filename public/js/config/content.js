@@ -43,4 +43,18 @@ export const CONTENT = Object.freeze({
     STACK: stackLines(['Daily', 'Also', 'Fun']),
     CONTACT,
   }),
+  de: Object.freeze({
+    PROFILE: Object.freeze({
+      summary: 'Anđelka Džida. Softwareentwicklerin, derzeit als Salesforce Developer tätig.',
+      typingPhrases: ['Salesforce Developer', 'Mobile-Entwicklerin', 'Immer am Lernen'],
+    }),
+    PROJECTS: Object.freeze([
+      { label: 'DevFlip for Salesforce: Salesforce-Orgs mit einem Tastenkürzel für die Entwicklung vorbereiten (Chrome, Firefox, Safari)', href: LINKS.devflip },
+      { label: 'fluent_tts: Text-to-Speech-Plugin für Flutter', href: LINKS.fluentTts },
+      { label: 'VApp: Stadtführer-App für Valjevo (Android, iOS)', href: LINKS.vapp },
+      { label: 'Kviz, pliz!: Quizspiel (Android)', href: LINKS.kvizPliz },
+    ]),
+    STACK: stackLines(['Täglich', 'Außerdem', 'Hobby']),
+    CONTACT,
+  }),
 });
