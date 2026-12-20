@@ -276,6 +276,23 @@
   font-size: 14px;
 }
 
+.project-group + .project-group {
+  margin-top: 18px;
+}
+
+.project-group__title {
+  margin: 0;
+  padding: 10px 0 4px;
+  border-top: 1px dashed var(--line);
+  color: var(--acc);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.project-group__title + .project {
+  border-top: 0;
+}
+
 .project {
   padding: 22px 0;
   border-top: 1px dashed var(--line);
