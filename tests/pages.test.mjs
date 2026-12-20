@@ -71,3 +71,32 @@ test('every local link and image exists', () => {
   }
   assert.deepEqual(missing, []);
 });
+
+const allPages = () => [...englishPages(), ...TRANSLATIONS.flatMap((language) => englishPages().map((page) => `${language}/${page}`))];
+const meta = (html, key) => html.match(new RegExp(`<meta (?:property|name)="${key}"\\s+content="([^"]*)">`))?.[1];
+
+test('every page has a link preview with an image that exists', () => {
+  for (const page of allPages()) {
+    const html = read(page);
+    const image = meta(html, 'og:image');
+    assert.ok(image, `${page}: og:image is missing`);
+    assert.ok(image.startsWith('https://andjelkadzida.dev/'), `${page}: og:image must be an absolute URL`);
+    assert.ok(existsSync(join(PUBLIC, image.replace('https://andjelkadzida.dev/', ''))), `${page}: ${image} does not exist`);
+    for (const key of ['og:title', 'og:description', 'og:url', 'twitter:card']) {
+      assert.ok(meta(html, key), `${page}: ${key} is missing`);
+    }
+  }
+});
+
+test('every case study has valid structured data for its own page', () => {
+  for (const page of allPages().filter((name) => name.includes('projects/'))) {
+    const html = read(page);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(blocks.length, 1, `${page}: expected one structured data block`);
+    const data = JSON.parse(blocks[0][1]);
+    assert.equal(data['@context'], 'https://schema.org');
+    assert.ok(data.name && data.description, `${page}: name or description is missing`);
+    assert.equal(data.url, meta(html, 'og:url'), `${page}: url must match the page`);
+    assert.equal(data.inLanguage, html.match(/<html lang="([^"]+)"/)[1], `${page}: language must match the page`);
+  }
+});

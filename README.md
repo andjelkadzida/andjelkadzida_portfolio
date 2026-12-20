@@ -15,7 +15,8 @@ public/                      The published site
   favicon.svg
   og-image.png               Social sharing preview
   images/photography/        Selected photography thumbnails
-  images/projects/           Project icons and previews
+  images/projects/           Project icons, previews and screenshots
+  images/og/                 Link-preview images (1200×630) for the photography and case-study pages
   projects/                  Project case-study pages
   sr/, de/                   Serbian and German copies of every page (same structure)
   fonts/                     Self-hosted fonts and their OFL license
@@ -90,6 +91,20 @@ once they close it or pick a language.
 
 When you change text on an English page, make the same change in the `sr/` and
 `de/` copies.
+
+## Link previews and search
+
+The photography and case-study pages carry Open Graph and Twitter tags, so a
+link shared on LinkedIn, WhatsApp or Slack shows the page's own image from
+`images/og/`, its title and its description, in the page's language. Each case
+study also has a schema.org block (`SoftwareApplication`, `MobileApplication`
+or `SoftwareSourceCode`) that names the app, its stores and its author.
+`tests/pages.test.mjs` checks that every preview image exists and that the
+structured data parses and matches its page.
+
+Text colours meet WCAG AA in all three themes (at least 5.3:1). Borders that
+mark a control, such as chips and the difficulty menu, use `--control`, which
+reaches 3:1; `--line` is for decorative lines only.
 
 ## Common changes
 

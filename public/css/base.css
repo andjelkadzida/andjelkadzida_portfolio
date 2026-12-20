@@ -78,6 +78,7 @@
   --fg: #E7E4DC;
   --mut: #9A9AA3;
   --line: #34353D;
+  --control: #63636C;
   --acc: #FF9457;
   --sq: #23252D;
 }
@@ -87,6 +88,7 @@
   --fg: #14161A;
   --mut: #4D545E;
   --line: #A9B1BC;
+  --control: #7F8691;
   --acc: #1D46C7;
   --sq: #D0D8E1;
 }
@@ -96,6 +98,7 @@
   --fg: #DCE7DD;
   --mut: #8FA397;
   --line: #2E3D35;
+  --control: #596A60;
   --acc: #8FE0A0;
   --sq: #1D2A23;
 }
