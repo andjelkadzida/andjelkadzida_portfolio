@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/detail.css">
   <script src="../js/theme-boot.js"></script>
+  <script type="module" src="../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
-      <nav class="language-switcher" aria-label="Language">
-        <span class="muted">Language:</span>
-        <a class="language-switcher__option" href="vapp.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
-        <a class="language-switcher__option" href="../sr/projects/vapp.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
-        <a class="language-switcher__option" href="../de/projects/vapp.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+        <nav class="language-switcher" aria-label="Language">
+          <span class="muted">Language:</span>
+          <a class="language-switcher__option" href="vapp.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
+          <a class="language-switcher__option" href="../sr/projects/vapp.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a class="language-switcher__option" href="../de/projects/vapp.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -67,6 +70,19 @@
             <li>Directions through the user’s preferred maps app</li>
             <li>Dark mode, accessibility improvements, and interface refinements</li>
           </ul>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Welcome screen</h2>
+          <figure class="screenshot screenshot--phone">
+            <picture>
+              <source srcset="../images/projects/vapp-welcome-en-540.webp" type="image/webp">
+              <img class="screenshot__image" src="../images/projects/vapp-welcome-en-540.jpg"
+                alt="VApp welcome screen: lines from a poem over an old cobblestone street, with a Get Started button"
+                width="540" height="1050" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="screenshot__caption">The app opens with lines from Matija Bećković’s poem “When You Come
+              to Any City”. VApp is available in Serbian (Latin and Cyrillic), English and German.</figcaption>
+          </figure>
         </section>
         <section class="detail-card">
           <h2>Product decisions</h2>

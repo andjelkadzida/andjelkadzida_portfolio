@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/detail.css">
   <script src="../js/theme-boot.js"></script>
+  <script type="module" src="../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
-      <nav class="language-switcher" aria-label="Language">
-        <span class="muted">Language:</span>
-        <a class="language-switcher__option" href="devflip.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
-        <a class="language-switcher__option" href="../sr/projects/devflip.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
-        <a class="language-switcher__option" href="../de/projects/devflip.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+        <nav class="language-switcher" aria-label="Language">
+          <span class="muted">Language:</span>
+          <a class="language-switcher__option" href="devflip.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
+          <a class="language-switcher__option" href="../sr/projects/devflip.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a class="language-switcher__option" href="../de/projects/devflip.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -82,6 +85,44 @@
           <h2>One codebase, every browser</h2>
           <p>A single tagged Manifest V3 source and a dependency-free Node build produce packages for Chrome, Edge,
             Firefox and Safari. A built-in demo with a simulated org lets anyone try it without Salesforce.</p>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Screenshots</h2>
+          <div class="screenshots">
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/devflip-keystroke-640.webp 640w, ../images/projects/devflip-keystroke.webp 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/devflip-keystroke-640.jpg"
+                  srcset="../images/projects/devflip-keystroke-640.jpg 640w, ../images/projects/devflip-keystroke.jpg 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" alt="DevFlip: Developer Console switched on and the other two settings switched off with Ctrl+Shift+9" width="1280" height="800"
+                  loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">One keystroke</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/devflip-popup-640.webp 640w, ../images/projects/devflip-popup.webp 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/devflip-popup-640.jpg"
+                  srcset="../images/projects/devflip-popup-640.jpg 640w, ../images/projects/devflip-popup.jpg 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" alt="The DevFlip popup with a checkbox for each setting and the log of the last run" width="1280" height="800"
+                  loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Choose what changes</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/devflip-result-640.webp 640w, ../images/projects/devflip-result.webp 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/devflip-result-640.jpg"
+                  srcset="../images/projects/devflip-result-640.jpg 640w, ../images/projects/devflip-result.jpg 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" alt="A green message in a Salesforce page listing the three settings DevFlip changed" width="1280" height="800"
+                  loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">The result, in the page</figcaption>
+            </figure>
+          </div>
         </section>
       </div>
     </main>

@@ -14,6 +14,7 @@ export function languageOf(lang) {
 
 export const MESSAGES = Object.freeze({
   en: Object.freeze({
+    languageHint: Object.freeze({ available: 'This page is also available in English.', switch: 'Switch to English', close: 'Close' }),
     greetings: Object.freeze({ night: 'Hello, night owl!', morning: 'Good morning!', afternoon: 'Good afternoon!', evening: 'Good evening!' }),
     copied: 'Copied',
     themes: Object.freeze({ night: 'night', day: 'day', forest: 'forest' }),
@@ -49,6 +50,7 @@ export const MESSAGES = Object.freeze({
     }),
   }),
   sr: Object.freeze({
+    languageHint: Object.freeze({ available: 'Ova stranica postoji i na srpskom.', switch: 'Pređi na srpski', close: 'Zatvori' }),
     greetings: Object.freeze({ night: 'Zdravo, noćna ptico!', morning: 'Dobro jutro!', afternoon: 'Dobar dan!', evening: 'Dobro veče!' }),
     copied: 'Kopirano',
     themes: Object.freeze({ night: 'noć', day: 'dan', forest: 'šuma' }),
@@ -84,6 +86,7 @@ export const MESSAGES = Object.freeze({
     }),
   }),
   de: Object.freeze({
+    languageHint: Object.freeze({ available: 'Diese Seite gibt es auch auf Deutsch.', switch: 'Auf Deutsch lesen', close: 'Schließen' }),
     greetings: Object.freeze({ night: 'Hallo, Nachteule!', morning: 'Guten Morgen!', afternoon: 'Guten Tag!', evening: 'Guten Abend!' }),
     copied: 'Kopiert',
     themes: Object.freeze({ night: 'Nacht', day: 'Tag', forest: 'Wald' }),

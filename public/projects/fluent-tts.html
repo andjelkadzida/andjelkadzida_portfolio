@@ -16,23 +16,31 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/detail.css">
   <script src="../js/theme-boot.js"></script>
+  <script type="module" src="../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
-      <nav class="language-switcher" aria-label="Language">
-        <span class="muted">Language:</span>
-        <a class="language-switcher__option" href="fluent-tts.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
-        <a class="language-switcher__option" href="../sr/projects/fluent-tts.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
-        <a class="language-switcher__option" href="../de/projects/fluent-tts.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+        <nav class="language-switcher" aria-label="Language">
+          <span class="muted">Language:</span>
+          <a class="language-switcher__option" href="fluent-tts.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
+          <a class="language-switcher__option" href="../sr/projects/fluent-tts.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a class="language-switcher__option" href="../de/projects/fluent-tts.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
         <p class="detail-eyebrow">$ project --fluent_tts</p>
+        <picture>
+          <source srcset="../images/projects/fluent-tts-icon.webp" type="image/webp">
+          <img class="detail-image" src="../images/projects/fluent-tts-icon.png" alt="fluent_tts icon" width="512"
+            height="512">
+        </picture>
         <h1 class="display detail-title">fluent_tts</h1>
         <p class="detail-lead">An open-source Flutter plugin that gives applications a consistent text-to-speech API
           across six platforms, with minimal setup.</p>

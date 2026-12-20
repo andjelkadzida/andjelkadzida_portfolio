@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/detail.css">
   <script src="../js/theme-boot.js"></script>
+  <script type="module" src="../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
-      <nav class="language-switcher" aria-label="Language">
-        <span class="muted">Language:</span>
-        <a class="language-switcher__option" href="kviz-pliz.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
-        <a class="language-switcher__option" href="../sr/projects/kviz-pliz.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
-        <a class="language-switcher__option" href="../de/projects/kviz-pliz.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+        <nav class="language-switcher" aria-label="Language">
+          <span class="muted">Language:</span>
+          <a class="language-switcher__option" href="kviz-pliz.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
+          <a class="language-switcher__option" href="../sr/projects/kviz-pliz.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a class="language-switcher__option" href="../de/projects/kviz-pliz.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -65,6 +68,44 @@
             <li>Persistent progress through best-score tracking</li>
             <li>An in-app route for bug reports and suggestions</li>
           </ul>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Screenshots</h2>
+          <p class="screenshots__note">The app is in Serbian.</p>
+          <div class="screenshots screenshots--phones">
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/kviz-pliz-start-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/kviz-pliz-start-540.jpg" alt="The Kviz, pliz! start screen with the logo and buttons to start the quiz and see the best score" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Start screen</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/kviz-pliz-quiz-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/kviz-pliz-quiz-540.jpg" alt="A quiz question about the profession of the Russian writer Yevgeny Zamyatin, with four answers" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">A question</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/kviz-pliz-score-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/kviz-pliz-score-540.jpg" alt="The score screen showing the best score and the current score" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Scores</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/kviz-pliz-report-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/kviz-pliz-report-540.jpg" alt="The form for reporting a bug, a wrong question or a suggestion, with a description and an email field" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Reporting a problem</figcaption>
+            </figure>
+          </div>
         </section>
         <section class="detail-card">
           <h2>Collaboration</h2>
