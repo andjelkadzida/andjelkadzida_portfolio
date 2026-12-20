@@ -10,11 +10,14 @@ wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
   photography.html           Photography gallery page (served at /photography)
+  404.html                   Page for unknown addresses (sr/ and de/ have their own)
+  _headers                   Security headers Cloudflare adds to every response
   favicon.svg
   og-image.png               Social sharing preview
   images/photography/        Selected photography thumbnails
   images/projects/           Project icons and previews
   projects/                  Project case-study pages
+  sr/, de/                   Serbian and German copies of every page (same structure)
   fonts/                     Self-hosted fonts and their OFL license
   css/
     base.css                 Design tokens, the three themes, element defaults
@@ -22,9 +25,11 @@ public/                      The published site
     components.css           Reusable components, then one block per pane
     detail.css               Shared case-study and photography-page layout
   js/
-    main.js                  Composition root: creates and wires everything
+    main.js                  Composition root for the home page
+    detail.js                Composition root for the photography and case-study pages
     theme-boot.js            Tiny blocking script that sets the theme before first paint
-    config/content.js        Text and links used by the interactive features
+    config/content.js        Terminal text and links, per language
+    config/messages.js       Interface text (terminal, chess, greeting), per language
     core/
       EventBus.js            Singleton publish/subscribe hub
       SafeStorage.js         Singleton localStorage wrapper that never throws
@@ -34,8 +39,11 @@ public/                      The published site
       MobileMenu.js          Accessible compact-navigation toggle
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
+      language/              LanguageHint: suggests the visitor's own language
+      now/                   Years of experience, worked out from the start year
       terminal/              Terminal (view), CommandRegistry, commands
-      chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data)
+      chess/                 ChessGame (rules/state), ChessBoardView, puzzles (data),
+                             puzzle-translations (Serbian and German solutions)
       contact/               CopyButton
 ```
 
@@ -61,12 +69,34 @@ public/                      The published site
 - **Observer.** State owners emit events (`theme:changed`, `chess:changed`) on
   the bus and views re-render in response.
 
+## Languages
+
+The site is in English. A translation lives in its own folder (`public/de/`,
+`public/sr/`) with the same file names as the English pages, so
+`/projects/vapp` becomes `/de/projects/vapp`. Once there are two or more
+languages, every page gets a language switcher in its header, `hreflang`
+links to its other versions, and its own canonical URL. The sitemap lists all
+of them.
+
+The interactive features read `<html lang>` and pick their text from
+`config/messages.js`, `config/content.js` and `chess/puzzle-translations.js`.
+`tests/i18n.test.mjs` fails if a language is missing a key or a puzzle solution,
+and `tests/pages.test.mjs` fails if a translated page no longer matches
+its English original (sections, links, images, element ids) or a local link
+leads nowhere.
+
+Visitors whose browser prefers another of the site's languages see a one-line
+suggestion with a link to that version. It never redirects, and it stays hidden
+once they close it or pick a language.
+
+When you change text on an English page, make the same change in the translated copies.
+
 ## Common changes
 
 | To change                                                   | Edit                                                                                                                                                       |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Page text, projects, links                                  | `public/index.html`                                                                                                                                        |
-| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js`                                                                                                                              |
+| Page text, projects, links                                  | `public/index.html`, `public/sr/index.html` and `public/de/index.html`                                                                                     |
+| Terminal answers (`whoami`, `projects`, `stack`, `contact`) | `public/js/config/content.js` (all three languages)                                                                                                        |
 | Add a terminal command                                      | `public/js/features/terminal/commands.js`                                                                                                                  |
 | Add a chess puzzle                                          | `public/js/features/chess/puzzles.js`                                                                                                                      |
 | Colours or add a theme                                      | `public/css/base.css`, plus the theme list in `public/js/features/theme/ThemeManager.js`, `public/js/theme-boot.js` and the buttons in `public/index.html` |
@@ -108,7 +138,7 @@ the main navigation links to.
 Projects are linked to factual case-study pages and include official product
 previews.
 
-Run the chess state tests with `node --test tests/chess.test.mjs` (Node.js 22+).
+Run the tests with `node --test tests/*.test.mjs` (Node.js 22+).
 
 ## Code scanning
 
@@ -128,3 +158,9 @@ authentication. Production is served at https://andjelkadzida.dev and the
 
 Disable Cloudflare Workers Builds for this project to avoid duplicate
 deployments. To change the domain or the published folder, edit `wrangler.jsonc`.
+
+Unknown addresses are answered with the nearest `404.html` and a 404 status
+(`not_found_handling` in `wrangler.jsonc`). `public/_headers` sets the security
+headers, including a Content Security Policy that allows only the site's own
+scripts, styles, fonts and images: anything loaded from another domain must be
+added there first.

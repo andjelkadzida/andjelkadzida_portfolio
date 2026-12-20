@@ -12,13 +12,15 @@ export class Terminal {
   #log;
   #input;
   #suggestions;
+  #messages;
   #entries = [];
   #history = [];
   #historyIndex = 0;
   #draft = '';
 
-  constructor(container, registry) {
+  constructor(container, registry, { messages }) {
     this.#registry = registry;
+    this.#messages = messages;
     container.querySelector('[data-terminal-ui]').hidden = false;
     container.querySelector('[data-terminal-fallback]').hidden = true;
     this.#log = container.querySelector('[data-terminal-log]');
@@ -49,7 +51,7 @@ export class Terminal {
 
     const [name, ...args] = input.toLowerCase().split(/\s+/);
     const command = this.#registry.find(name);
-    const lines = command ? command.run(args) : [{ text: `Command not found: ${name}. Type help.` }];
+    const lines = command ? command.run(args) : [{ text: this.#messages.notFound(name) }];
     if (lines === null) return;
 
     this.#entries = [...this.#entries, { input, lines }].slice(-MAX_ENTRIES);
@@ -88,7 +90,7 @@ export class Terminal {
 
   #updateSuggestions() {
     const matches = this.#matchingCommands();
-    this.#suggestions.textContent = matches.length ? `Suggestions: ${matches.join(', ')}` : '';
+    this.#suggestions.textContent = matches.length ? this.#messages.suggestions(matches.join(', ')) : '';
   }
 
   #render() {

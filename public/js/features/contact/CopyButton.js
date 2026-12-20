@@ -4,11 +4,13 @@ const FEEDBACK_MS = 2000;
 export class CopyButton {
   #button;
   #label;
+  #copiedLabel;
   #timer = null;
 
-  constructor(button) {
+  constructor(button, { copiedLabel = 'Copied' } = {}) {
     this.#button = button;
     this.#label = button.textContent;
+    this.#copiedLabel = copiedLabel;
     button.addEventListener('click', () => this.#copy(button.dataset.copy));
   }
 
@@ -40,7 +42,7 @@ export class CopyButton {
   }
 
   #confirm() {
-    this.#button.textContent = 'Copied';
+    this.#button.textContent = this.#copiedLabel;
     clearTimeout(this.#timer);
     this.#timer = setTimeout(() => {
       this.#button.textContent = this.#label;

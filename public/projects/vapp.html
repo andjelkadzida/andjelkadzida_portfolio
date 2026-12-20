@@ -6,18 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="VApp case study: a mobile tour guide for discovering Valjevo.">
   <title>VApp case study | Anđelka Džida</title>
+  <link rel="canonical" href="https://andjelkadzida.dev/projects/vapp">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/detail.css">
   <script src="../js/theme-boot.js"></script>
+  <script type="module" src="../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -56,6 +60,57 @@
             <li>Directions through the user’s preferred maps app</li>
             <li>Dark mode, accessibility improvements, and interface refinements</li>
           </ul>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Welcome screen</h2>
+          <figure class="screenshot screenshot--phone">
+            <picture>
+              <source srcset="../images/projects/vapp-welcome-en-540.webp" type="image/webp">
+              <img class="screenshot__image" src="../images/projects/vapp-welcome-en-540.jpg"
+                alt="VApp welcome screen: lines from a poem over an old cobblestone street, with a Get Started button"
+                width="540" height="1050" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="screenshot__caption">The app opens with lines from Matija Bećković’s poem “When You Come
+              to Any City”. VApp is available in Serbian (Latin and Cyrillic), English and German.</figcaption>
+          </figure>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Screenshots</h2>
+          <p class="screenshots__note">From the Google Play listing.</p>
+          <div class="screenshots screenshots--phones">
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/vapp-map-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/vapp-map-540.jpg" alt="VApp city map of Valjevo with buttons to move and zoom" width="540"
+                  height="1057" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">City map</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/vapp-sights-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/vapp-sights-540.jpg" alt="VApp sights with photos, read-aloud buttons and a link to start navigation" width="540"
+                  height="1057" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Sights</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/vapp-hotels-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/vapp-hotels-540.jpg" alt="VApp screen for choosing between hotels and restaurants" width="540"
+                  height="1057" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Hotels and restaurants</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../images/projects/vapp-language-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../images/projects/vapp-language-540.jpg" alt="VApp menu with the language picker: Serbian (Latin), Serbian (Cyrillic), English and German" width="540"
+                  height="1057" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Language selection</figcaption>
+            </figure>
+          </div>
         </section>
         <section class="detail-card">
           <h2>Product decisions</h2>
