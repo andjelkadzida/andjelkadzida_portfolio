@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../../css/components.css">
   <link rel="stylesheet" href="../../css/detail.css">
   <script src="../../js/theme-boot.js"></script>
+  <script type="module" src="../../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Nazad na projekte</a>
-      <nav class="language-switcher" aria-label="Jezik">
-        <span class="muted">Jezik:</span>
-        <a class="language-switcher__option" href="../../projects/kviz-pliz.html" hreflang="en" lang="en" aria-label="English">EN</a>
-        <a class="language-switcher__option" href="kviz-pliz.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski" aria-current="page">SR</a>
-        <a class="language-switcher__option" href="../../de/projects/kviz-pliz.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Nazad na projekte</a>
+        <nav class="language-switcher" aria-label="Jezik">
+          <span class="muted">Jezik:</span>
+          <a class="language-switcher__option" href="../../projects/kviz-pliz.html" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a class="language-switcher__option" href="kviz-pliz.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski" aria-current="page">SR</a>
+          <a class="language-switcher__option" href="../../de/projects/kviz-pliz.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -62,6 +65,44 @@
             <li>Trajno praćenje napretka kroz najbolji rezultat</li>
             <li>Prijava grešaka i predloga direktno iz aplikacije</li>
           </ul>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Snimci ekrana</h2>
+          <p class="screenshots__note">Aplikacija je na srpskom.</p>
+          <div class="screenshots screenshots--phones">
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-start-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-start-540.jpg" alt="Početni ekran aplikacije Kviz, pliz! sa logom i dugmadima za pokretanje kviza i najbolji rezultat" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Početni ekran</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-quiz-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-quiz-540.jpg" alt="Pitanje o zanimanju ruskog pisca Jevgenija Zamjatina, sa četiri ponuđena odgovora" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Pitanje</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-score-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-score-540.jpg" alt="Ekran sa najboljim i trenutnim rezultatom" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Rezultati</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-report-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-report-540.jpg" alt="Obrazac za prijavu greške u aplikaciji, greške u pitanju ili predloga, sa poljima za opis i mejl" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Prijava problema</figcaption>
+            </figure>
+          </div>
         </section>
         <section class="detail-card">
           <h2>Saradnja</h2>

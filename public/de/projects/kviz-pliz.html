@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../../css/components.css">
   <link rel="stylesheet" href="../../css/detail.css">
   <script src="../../js/theme-boot.js"></script>
+  <script type="module" src="../../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Zurück zu den Projekten</a>
-      <nav class="language-switcher" aria-label="Sprache">
-        <span class="muted">Sprache:</span>
-        <a class="language-switcher__option" href="../../projects/kviz-pliz.html" hreflang="en" lang="en" aria-label="English">EN</a>
-        <a class="language-switcher__option" href="../../sr/projects/kviz-pliz.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
-        <a class="language-switcher__option" href="kviz-pliz.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Zurück zu den Projekten</a>
+        <nav class="language-switcher" aria-label="Sprache">
+          <span class="muted">Sprache:</span>
+          <a class="language-switcher__option" href="../../projects/kviz-pliz.html" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a class="language-switcher__option" href="../../sr/projects/kviz-pliz.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a class="language-switcher__option" href="kviz-pliz.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -62,6 +65,44 @@
             <li>Dauerhafter Fortschritt durch Speichern des besten Punktestands</li>
             <li>Fehlerberichte und Vorschläge direkt aus der App</li>
           </ul>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Screenshots</h2>
+          <p class="screenshots__note">Die App ist auf Serbisch.</p>
+          <div class="screenshots screenshots--phones">
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-start-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-start-540.jpg" alt="Der Startbildschirm von Kviz, pliz! mit Logo und Schaltflächen zum Starten des Quiz und für den besten Punktestand" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Startbildschirm</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-quiz-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-quiz-540.jpg" alt="Eine Quizfrage zum Beruf des russischen Schriftstellers Jewgeni Samjatin, mit vier Antworten" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Eine Frage</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-score-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-score-540.jpg" alt="Der Punktestand-Bildschirm mit dem besten und dem aktuellen Ergebnis" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Punktestand</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/kviz-pliz-report-540.webp" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/kviz-pliz-report-540.jpg" alt="Das Formular zum Melden eines Fehlers, einer falschen Frage oder eines Vorschlags, mit Feldern für Beschreibung und E-Mail" width="540"
+                  height="979" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Problem melden</figcaption>
+            </figure>
+          </div>
         </section>
         <section class="detail-card">
           <h2>Zusammenarbeit</h2>

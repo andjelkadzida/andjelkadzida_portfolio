@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../../css/components.css">
   <link rel="stylesheet" href="../../css/detail.css">
   <script src="../../js/theme-boot.js"></script>
+  <script type="module" src="../../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Nazad na projekte</a>
-      <nav class="language-switcher" aria-label="Jezik">
-        <span class="muted">Jezik:</span>
-        <a class="language-switcher__option" href="../../projects/vapp.html" hreflang="en" lang="en" aria-label="English">EN</a>
-        <a class="language-switcher__option" href="vapp.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski" aria-current="page">SR</a>
-        <a class="language-switcher__option" href="../../de/projects/vapp.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Nazad na projekte</a>
+        <nav class="language-switcher" aria-label="Jezik">
+          <span class="muted">Jezik:</span>
+          <a class="language-switcher__option" href="../../projects/vapp.html" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a class="language-switcher__option" href="vapp.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski" aria-current="page">SR</a>
+          <a class="language-switcher__option" href="../../de/projects/vapp.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -64,6 +67,18 @@
             <li>Navigacija kroz omiljenu aplikaciju za mape</li>
             <li>Tamna tema, poboljšanja pristupačnosti i doterivanje interfejsa</li>
           </ul>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Početni ekran</h2>
+          <figure class="screenshot screenshot--phone">
+            <picture>
+              <source srcset="../../images/projects/vapp-welcome-sr-540.webp" type="image/webp">
+              <img class="screenshot__image" src="../../images/projects/vapp-welcome-sr-540.jpg"
+                alt="Početni ekran VApp-a: stihovi pesme preko stare kaldrmisane ulice, sa dugmetom Počni"
+                width="540" height="1050" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="screenshot__caption">Aplikacija se otvara stihovima iz pesme Matije Bećkovića „Kad dođeš u bilo koji grad“. VApp je dostupan na srpskom (latinica i ćirilica), engleskom i nemačkom.</figcaption>
+          </figure>
         </section>
         <section class="detail-card">
           <h2>Odluke o proizvodu</h2>

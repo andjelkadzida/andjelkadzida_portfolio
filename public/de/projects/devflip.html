@@ -16,19 +16,22 @@
   <link rel="stylesheet" href="../../css/components.css">
   <link rel="stylesheet" href="../../css/detail.css">
   <script src="../../js/theme-boot.js"></script>
+  <script type="module" src="../../js/detail.js"></script>
 </head>
 
 <body>
   <div class="detail-page">
     <header class="detail-header">
       <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
-      <a class="link link--arrow" href="../index.html#projects">Zurück zu den Projekten</a>
-      <nav class="language-switcher" aria-label="Sprache">
-        <span class="muted">Sprache:</span>
-        <a class="language-switcher__option" href="../../projects/devflip.html" hreflang="en" lang="en" aria-label="English">EN</a>
-        <a class="language-switcher__option" href="../../sr/projects/devflip.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
-        <a class="language-switcher__option" href="devflip.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
-      </nav>
+      <div class="detail-header__actions">
+        <a class="link link--arrow" href="../index.html#projects">Zurück zu den Projekten</a>
+        <nav class="language-switcher" aria-label="Sprache">
+          <span class="muted">Sprache:</span>
+          <a class="language-switcher__option" href="../../projects/devflip.html" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a class="language-switcher__option" href="../../sr/projects/devflip.html" hreflang="sr" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a class="language-switcher__option" href="devflip.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
+        </nav>
+      </div>
     </header>
     <main>
       <section class="detail-hero">
@@ -75,6 +78,44 @@
         <section class="detail-card">
           <h2>Eine Codebasis, jeder Browser</h2>
           <p>Eine einzige getaggte Manifest-V3-Quelle und ein Node-Build ohne Abhängigkeiten erzeugen Pakete für Chrome, Edge, Firefox und Safari. Eine integrierte Demo mit simulierter Org lässt alle es ohne Salesforce ausprobieren.</p>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>Screenshots</h2>
+          <div class="screenshots">
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/devflip-keystroke-640.webp 640w, ../../images/projects/devflip-keystroke.webp 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/devflip-keystroke-640.jpg"
+                  srcset="../../images/projects/devflip-keystroke-640.jpg 640w, ../../images/projects/devflip-keystroke.jpg 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" alt="DevFlip: Developer Console aktiviert und die beiden anderen Einstellungen mit Strg+Umschalt+9 deaktiviert" width="1280" height="800"
+                  loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Ein Tastenkürzel</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/devflip-popup-640.webp 640w, ../../images/projects/devflip-popup.webp 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/devflip-popup-640.jpg"
+                  srcset="../../images/projects/devflip-popup-640.jpg 640w, ../../images/projects/devflip-popup.jpg 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" alt="Das DevFlip-Pop-up mit einem Kontrollkästchen für jede Einstellung und dem Protokoll des letzten Laufs" width="1280" height="800"
+                  loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Du wählst, was sich ändert</figcaption>
+            </figure>
+            <figure class="screenshot">
+              <picture>
+                <source srcset="../../images/projects/devflip-result-640.webp 640w, ../../images/projects/devflip-result.webp 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" type="image/webp">
+                <img class="screenshot__image" src="../../images/projects/devflip-result-640.jpg"
+                  srcset="../../images/projects/devflip-result-640.jpg 640w, ../../images/projects/devflip-result.jpg 1280w"
+                  sizes="(max-width: 680px) calc(100vw - 72px), 380px" alt="Eine grüne Meldung auf einer Salesforce-Seite mit den drei Einstellungen, die DevFlip geändert hat" width="1280" height="800"
+                  loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="screenshot__caption">Das Ergebnis, direkt auf der Seite</figcaption>
+            </figure>
+          </div>
         </section>
       </div>
     </main>
