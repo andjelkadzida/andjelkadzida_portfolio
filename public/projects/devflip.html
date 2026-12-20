@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevFlip for Salesforce case study: one keystroke prepares a Salesforce org for development.">
+  <title>DevFlip for Salesforce case study | Anđelka Džida</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/detail.css">
+  <script src="../js/theme-boot.js"></script>
+</head>
+
+<body>
+  <div class="detail-page">
+    <header class="detail-header">
+      <a class="link site-header__brand" href="../index.html"><span class="accent">~/</span>andjelkadzida.dev</a>
+      <a class="link link--arrow" href="../index.html#projects">Back to projects</a>
+    </header>
+    <main>
+      <section class="detail-hero">
+        <p class="detail-eyebrow">$ project --devflip</p>
+        <picture>
+          <source srcset="../images/projects/devflip.webp" type="image/webp">
+          <img class="detail-image" src="../images/projects/devflip.png" alt="DevFlip icon" width="300" height="300">
+        </picture>
+        <h1 class="display detail-title">DevFlip for Salesforce</h1>
+        <p class="detail-lead">A browser extension that prepares a Salesforce org for development with one keystroke:
+          Ctrl+Shift+9, or ⌘+Shift+9 on a Mac.</p>
+        <div class="detail-actions">
+          <a class="button button--primary"
+            href="https://chromewebstore.google.com/detail/devflip-for-salesforce/amkhlhlkmfhnphokpmkegfeoegomfoic">Chrome
+            Web Store</a>
+          <a class="button button--secondary"
+            href="https://addons.mozilla.org/en-US/firefox/addon/devflip-for-salesforce/">Firefox Add-ons</a>
+          <a class="button button--secondary"
+            href="https://apps.apple.com/rs/app/devflip-for-salesforce/id6844757830?mt=12">Mac App Store</a>
+          <a class="button button--secondary" href="https://github.com/andjelkadzida/DevFlip">GitHub</a>
+        </div>
+      </section>
+      <div class="detail-grid">
+        <section class="detail-card">
+          <h2>Problem</h2>
+          <p>Every new sandbox, scratch org or developer org needs the same Setup changes before real development can
+            start, spread across three different Setup pages. Since Winter ’27, Developer Console is also hidden by
+            default.</p>
+        </section>
+        <section class="detail-card">
+          <h2>Approach</h2>
+          <p>Reuse the Salesforce session already open in the browser, so there is no extra login and no CLI. DevFlip
+            calls only that org’s own APIs and sends nothing anywhere else.</p>
+        </section>
+        <section class="detail-card detail-card--wide">
+          <h2>What one keystroke does</h2>
+          <ul class="detail-list">
+            <li>Turns on Developer Console, so it is back in the gear menu</li>
+            <li>Turns off “Store Only Aggregated Code Coverage”, so coverage shows for each class again</li>
+            <li>Turns off Lightning Web Security for Lightning web components and Aura components</li>
+            <li>Checks each setting first and skips the ones already in place, then shows the result in the page</li>
+          </ul>
+        </section>
+        <section class="detail-card">
+          <h2>Under the hood</h2>
+          <p>Code coverage and LWS change through a Metadata API deploy that touches only those fields. Developer
+            Console, which has no documented API, falls back to a background Setup tab that always closes. Checks run
+            in parallel, and per-org lookups are cached.</p>
+        </section>
+        <section class="detail-card">
+          <h2>One codebase, every browser</h2>
+          <p>A single tagged Manifest V3 source and a dependency-free Node build produce packages for Chrome, Edge,
+            Firefox and Safari. A built-in demo with a simulated org lets anyone try it without Salesforce.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>
