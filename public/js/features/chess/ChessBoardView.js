@@ -9,6 +9,7 @@ const TEXT_PRESENTATION = '︎';
 /** Draws a ChessGame and turns clicks into calls on it. */
 export class ChessBoardView {
   #game;
+  #themeManager;
   #pieceNames;
   #messages;
   #title;
@@ -18,8 +19,9 @@ export class ChessBoardView {
   #hintButton;
   #advanceButton;
 
-  constructor(container, { game, bus, pieceNames, messages }) {
+  constructor(container, { game, bus, themeManager, pieceNames, messages }) {
     this.#game = game;
+    this.#themeManager = themeManager;
     this.#pieceNames = pieceNames;
     this.#messages = messages;
     container.querySelector('[data-chess-ui]').hidden = false;
@@ -52,6 +54,8 @@ export class ChessBoardView {
     });
 
     bus.on(EVENTS.CHESS_CHANGED, () => this.render());
+    // The prompt names the player's colour, which the theme decides.
+    bus.on(EVENTS.THEME_CHANGED, () => this.render());
     this.render();
   }
 
@@ -68,7 +72,8 @@ export class ChessBoardView {
     }
     const text = this.#messages;
     this.#title.textContent = text.title(game.number, game.total);
-    const prompt = (game.hasProgress ? text.progress : '') + text.prompt(game.movesRemaining);
+    const side = text.sides[this.#themeManager.current];
+    const prompt = (game.hasProgress ? text.progress : '') + text.prompt(side, game.movesRemaining);
     this.#message.textContent = game.isSolved
       ? text.solved(game.solution)
       : game.hasGuessed ? text.wrong : prompt;

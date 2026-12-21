@@ -136,8 +136,10 @@ jump to Projects, About, Contact or the terminal, respectively. Shortcuts do
 not run while editing a form field.
 
 Chess puzzles can be filtered by difficulty. Find mate in one, two or three
-moves by selecting the destination square for each White move; Black's forced reply is
-played automatically. A solved puzzle shows an explanation before the next
+moves by selecting the destination square for each of your moves; the opponent's forced
+reply is played automatically. Your pieces use the theme's accent colour, and the prompt
+names that colour (`chess.sides` in `config/messages.js`): orange at night, blue by day,
+green in forest. A solved puzzle shows an explanation before the next
 puzzle in the selected difficulty loads five seconds later. The solved state
 can pause or resume that countdown. The Next puzzle button advances immediately.
 Hints mark both the piece's current square and its destination. Solved counts last for the session and

@@ -14,6 +14,7 @@ const link = ({ label, href }) => ({ text: label, href });
  */
 export function registerCommands(registry, { content, messages, themeManager, chess, clear, focusChess }) {
   const describe = messages.describe;
+  const sideToMove = () => messages.sides[themeManager.current];
   registry
     .register({
       name: 'help',
@@ -54,7 +55,7 @@ export function registerCommands(registry, { content, messages, themeManager, ch
       description: describe.chess,
       run: () => {
         focusChess();
-        return [text(messages.chess)];
+        return [text(messages.chess(sideToMove()))];
       },
     })
     .register({
@@ -63,7 +64,7 @@ export function registerCommands(registry, { content, messages, themeManager, ch
       run: () => {
         chess.next();
         focusChess();
-        return [text(messages.puzzle)];
+        return [text(messages.puzzle(sideToMove()))];
       },
     })
     .register({
