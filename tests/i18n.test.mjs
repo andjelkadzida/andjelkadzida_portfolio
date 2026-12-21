@@ -4,6 +4,7 @@ import { CONTENT } from '../public/js/config/content.js';
 import { LANGUAGES, MESSAGES, languageOf } from '../public/js/config/messages.js';
 import { TRANSLATED_SOLUTIONS, pieceNamesFor, puzzlesFor } from '../public/js/features/chess/puzzle-translations.js';
 import { PIECE_NAMES, PUZZLES } from '../public/js/features/chess/puzzles.js';
+import { THEMES } from '../public/js/features/theme/ThemeManager.js';
 import { greetingFor } from '../public/js/features/hero/Greeting.js';
 
 /** The shape of a value: nested keys, with each leaf reduced to its type. */
@@ -55,6 +56,31 @@ test('every puzzle has a translated solution with the same number of moves', () 
 test('every piece has a name in every language', () => {
   for (const language of LANGUAGES) {
     assert.deepEqual(Object.keys(pieceNamesFor(language)).sort(), Object.keys(PIECE_NAMES).sort(), language);
+  }
+});
+
+test('chess text names the side to move by its colour in every theme', () => {
+  for (const language of LANGUAGES) {
+    const { chess, terminal } = MESSAGES[language];
+    assert.deepEqual(Object.keys(chess.sides).sort(), [...THEMES].sort(), language);
+    for (const side of Object.values(chess.sides)) {
+      for (const message of [chess.prompt(side, 2), terminal.chess(side), terminal.puzzle(side)]) {
+        assert.ok(message.includes(side), message);
+      }
+    }
+  }
+});
+
+test('chess text never calls the pieces white or black', () => {
+  const colours = /\b(white|black|schwarz\w*)\b|weiß|\b(bel[aei]|crn[aei])\b/i;
+  for (const language of LANGUAGES) {
+    const { chess, terminal } = MESSAGES[language];
+    const texts = [
+      chess.progress, chess.prompt('', 1), terminal.chess(''), terminal.puzzle(''),
+      ...Object.values(pieceNamesFor(language)),
+      ...puzzlesFor(language).map((puzzle) => puzzle.solution),
+    ];
+    for (const text of texts) assert.doesNotMatch(text, colours, language);
   }
 });
 

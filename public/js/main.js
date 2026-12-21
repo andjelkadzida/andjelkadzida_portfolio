@@ -44,13 +44,19 @@ function start() {
 
   const chessPane = document.querySelector('[data-chess]');
   const chess = new ChessGame({ puzzles: puzzlesFor(language), storage, bus });
-  new ChessBoardView(chessPane, { game: chess, bus, pieceNames: pieceNamesFor(language), messages: messages.chess });
+  new ChessBoardView(chessPane, {
+    game: chess,
+    bus,
+    themeManager,
+    pieceNames: pieceNamesFor(language),
+    messages: messages.chess,
+  });
 
   const registry = new CommandRegistry();
   const terminal = new Terminal(document.querySelector('[data-terminal]'), registry, { messages: messages.terminal });
   registerCommands(registry, {
     content,
-    messages: { ...messages.terminal, themes: messages.themes },
+    messages: { ...messages.terminal, themes: messages.themes, sides: messages.chess.sides },
     themeManager,
     chess,
     clear: () => terminal.clear(),
