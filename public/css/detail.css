@@ -123,10 +123,8 @@
 
 /* ---------- Experience ---------- */
 .jobs {
-  margin-top: 20px;
-  padding: 2px 24px 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin-top: 28px;
+  padding-top: 8px;
 }
 
 .job {

@@ -9,7 +9,7 @@ framework, no build step. Whatever is in `public/` is what gets served.
 wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
-  experience.html            Work experience (served at /experience)
+  experience.html            Education and work experience (served at /experience)
   photography.html           Photography gallery page (served at /photography)
   privacy.html               Privacy policy (served at /privacy)
   404.html                   Page for unknown addresses (sr/ and de/ have their own)
