@@ -686,11 +686,20 @@
 }
 
 /* ---------- Language hint ---------- */
+/* Fixed, because it is added after first paint and must not push the page down. */
 .language-hint {
-  margin: 0 0 16px;
+  position: fixed;
+  z-index: 5;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  max-width: 640px;
+  margin: 0 auto;
   padding: 8px 8px 8px 16px;
+  box-sizing: border-box;
   border: 1px solid var(--acc);
   border-radius: var(--radius-small);
+  background: var(--bg);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -704,4 +713,13 @@
 
 .language-hint__close {
   margin-left: auto;
+}
+
+/* While it is shown, keep the footer and focused elements clear of it. */
+html:has(.language-hint) { scroll-padding-bottom: 128px; }
+body:has(.language-hint) { padding-bottom: 116px; }
+
+@media print {
+  .language-hint { display: none; }
+  body:has(.language-hint) { padding-bottom: 0; }
 }
