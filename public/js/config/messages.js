@@ -62,10 +62,10 @@ export const MESSAGES = Object.freeze({
     languageHint: Object.freeze({ available: 'Ova stranica postoji i na srpskom.', switch: 'Pređi na srpski', close: 'Zatvori' }),
     consent: Object.freeze({
       label: 'Izbor kolačića',
-      text: 'Volela bih da uz kolačiće Google Analytics-a vidim kako posetioci koriste ovaj sajt. Ništa se ne učitava sa Google-a dok ne prihvatiš.',
+      text: 'Volela bih da uz kolačiće Google Analytics-a vidim kako posetioci koriste ovaj sajt. Ništa se ne učitava sa Google-a dok ne prihvatite.',
       privacy: 'Politika privatnosti',
-      accept: 'Prihvati',
-      decline: 'Odbij',
+      accept: 'Prihvatite',
+      decline: 'Odbijte',
     }),
     greetings: Object.freeze({ night: 'Zdravo, noćna ptico!', morning: 'Dobro jutro!', afternoon: 'Dobar dan!', evening: 'Dobro veče!' }),
     copied: 'Kopirano',
