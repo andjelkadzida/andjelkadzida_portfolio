@@ -31,7 +31,7 @@ export const CONTENT = Object.freeze({
   en: Object.freeze({
     PROFILE: Object.freeze({
       summary: 'Anđelka Džida. Software engineer, currently working as a Salesforce Developer.',
-      typingPhrases: ['Salesforce Developer', 'Mobile developer', 'Open-source developer'],
+      typingPhrases: ['Salesforce Developer', 'Mobile developer'],
     }),
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: one-keystroke dev setup for Salesforce orgs (Chrome, Firefox, Safari)', href: LINKS.devflip },
@@ -46,7 +46,7 @@ export const CONTENT = Object.freeze({
   sr: Object.freeze({
     PROFILE: Object.freeze({
       summary: 'Anđelka Džida. Softver inženjer, trenutno radim kao Salesforce Developer.',
-      typingPhrases: ['Salesforce Developer', 'Mobile developer', 'Open-source developer'],
+      typingPhrases: ['Salesforce Developer', 'Mobile developer'],
     }),
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: priprema Salesforce orga za razvoj jednom prečicom (Chrome, Firefox, Safari)', href: LINKS.devflip },
@@ -61,7 +61,7 @@ export const CONTENT = Object.freeze({
   de: Object.freeze({
     PROFILE: Object.freeze({
       summary: 'Anđelka Džida. Softwareentwicklerin, derzeit als Salesforce Developer tätig.',
-      typingPhrases: ['Salesforce Developer', 'Mobile-Entwicklerin', 'Open-Source-Entwicklerin'],
+      typingPhrases: ['Salesforce Developer', 'Mobile-Entwicklerin'],
     }),
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: Salesforce-Orgs mit einem Tastenkürzel für die Entwicklung vorbereiten (Chrome, Firefox, Safari)', href: LINKS.devflip },
