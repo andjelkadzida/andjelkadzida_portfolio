@@ -1,16 +1,16 @@
 /**
- * Composition root for the photography and case-study pages. They need only
- * the language hint; everything else on them is static HTML.
+ * Composition root for the photography, case-study and privacy pages. They
+ * need only the notices; everything else on them is static HTML.
  */
-import { MESSAGES, languageOf } from './config/messages.js';
+import { languageOf } from './config/messages.js';
 import { SafeStorage } from './core/SafeStorage.js';
-import { LanguageHint } from './features/language/LanguageHint.js';
+import { registerNotices } from './features/notices.js';
 
 function start() {
-  new LanguageHint({ document, storage: SafeStorage.getInstance() }).show({
-    pageLanguage: languageOf(document.documentElement.lang),
-    browserLanguages: navigator.languages ?? [navigator.language],
-    messages: MESSAGES,
+  registerNotices({
+    window,
+    storage: SafeStorage.getInstance(),
+    language: languageOf(document.documentElement.lang),
   });
 }
 

@@ -122,7 +122,8 @@
     --acc: #111;
   }
   .detail-header,
-  .detail-actions {
+  .detail-actions,
+  .site-footer {
     display: none;
   }
   .detail-page { max-width: none; padding: 0; }

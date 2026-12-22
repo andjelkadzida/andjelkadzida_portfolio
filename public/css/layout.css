@@ -1,4 +1,4 @@
-/* Page shell, grid and the header and footer bars. */
+/* Page shell, grid and the header bar. */
 
 .page {
   min-height: 100vh;
@@ -77,20 +77,6 @@
   font-size: 14px;
 }
 
-.site-footer {
-  margin-top: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 20px;
-  font-size: 13px;
-  color: var(--mut);
-}
-
-.site-footer__copyright {
-  margin-left: auto;
-}
-
 @media (max-width: 760px) {
   .site-header {
     gap: 8px 16px;
@@ -128,5 +114,4 @@
   html:lang(sr) .facts__row dt,
   html:lang(de) .facts__row dt { flex-basis: 76px; }
   .facts__row { font-size: 13px; }
-  .site-footer__copyright { margin-left: 0; }
 }

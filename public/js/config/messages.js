@@ -15,6 +15,13 @@ export function languageOf(lang) {
 export const MESSAGES = Object.freeze({
   en: Object.freeze({
     languageHint: Object.freeze({ available: 'This page is also available in English.', switch: 'Switch to English', close: 'Close' }),
+    consent: Object.freeze({
+      label: 'Cookie choice',
+      text: 'I\'d like to use Google Analytics cookies to see how people use this site. Nothing is loaded from Google unless you accept.',
+      privacy: 'Privacy notice',
+      accept: 'Accept',
+      decline: 'Decline',
+    }),
     greetings: Object.freeze({ night: 'Hello, night owl!', morning: 'Good morning!', afternoon: 'Good afternoon!', evening: 'Good evening!' }),
     copied: 'Copied',
     themes: Object.freeze({ night: 'night', day: 'day', forest: 'forest' }),
@@ -53,6 +60,13 @@ export const MESSAGES = Object.freeze({
   }),
   sr: Object.freeze({
     languageHint: Object.freeze({ available: 'Ova stranica postoji i na srpskom.', switch: 'Pređi na srpski', close: 'Zatvori' }),
+    consent: Object.freeze({
+      label: 'Izbor kolačića',
+      text: 'Volela bih da uz kolačiće Google Analytics-a vidim kako posetioci koriste ovaj sajt. Ništa se ne učitava sa Google-a dok ne prihvatiš.',
+      privacy: 'Obaveštenje o privatnosti',
+      accept: 'Prihvati',
+      decline: 'Odbij',
+    }),
     greetings: Object.freeze({ night: 'Zdravo, noćna ptico!', morning: 'Dobro jutro!', afternoon: 'Dobar dan!', evening: 'Dobro veče!' }),
     copied: 'Kopirano',
     themes: Object.freeze({ night: 'noć', day: 'dan', forest: 'šuma' }),
@@ -90,6 +104,13 @@ export const MESSAGES = Object.freeze({
   }),
   de: Object.freeze({
     languageHint: Object.freeze({ available: 'Diese Seite gibt es auch auf Deutsch.', switch: 'Auf Deutsch lesen', close: 'Schließen' }),
+    consent: Object.freeze({
+      label: 'Cookie-Auswahl',
+      text: 'Ich möchte mit Cookies von Google Analytics sehen, wie diese Website genutzt wird. Ohne deine Zustimmung wird nichts von Google geladen.',
+      privacy: 'Datenschutzhinweise',
+      accept: 'Akzeptieren',
+      decline: 'Ablehnen',
+    }),
     greetings: Object.freeze({ night: 'Hallo, Nachteule!', morning: 'Guten Morgen!', afternoon: 'Guten Tag!', evening: 'Guten Abend!' }),
     copied: 'Kopiert',
     themes: Object.freeze({ night: 'Nacht', day: 'Tag', forest: 'Wald' }),
