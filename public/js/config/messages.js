@@ -30,6 +30,8 @@ export const MESSAGES = Object.freeze({
       suggestions: (names) => `Suggestions: ${names}`,
       describe: Object.freeze({
         whoami: 'who I am',
+        education: 'what I studied',
+        experience: 'where I\'ve worked',
         projects: 'apps and packages I built',
         stack: 'what I work with',
         hobbies: 'what I do outside work',
@@ -76,6 +78,8 @@ export const MESSAGES = Object.freeze({
       suggestions: (names) => `Predlozi: ${names}`,
       describe: Object.freeze({
         whoami: 'ko sam ja',
+        education: 'šta sam studirala',
+        experience: 'gde sam radila',
         projects: 'aplikacije i paketi koje sam napravila',
         stack: 'sa čim radim',
         hobbies: 'šta radim van posla',
@@ -121,6 +125,8 @@ export const MESSAGES = Object.freeze({
       suggestions: (names) => `Vorschläge: ${names}`,
       describe: Object.freeze({
         whoami: 'wer ich bin',
+        education: 'was ich studiert habe',
+        experience: 'wo ich gearbeitet habe',
         projects: 'Apps und Pakete, die ich gebaut habe',
         stack: 'womit ich arbeite',
         hobbies: 'was ich neben der Arbeit mache',

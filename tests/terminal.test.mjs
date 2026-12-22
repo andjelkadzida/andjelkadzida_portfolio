@@ -25,6 +25,17 @@ for (const language of LANGUAGES) {
     }
   });
 
+  test(`${language}: education and experience match their page`, () => {
+    const career = readFileSync(new URL(`../public/${language === 'en' ? '' : `${language}/`}experience.html`, import.meta.url), 'utf8').replaceAll('&shy;', '');
+    const lines = [...CONTENT[language].EDUCATION, ...CONTENT[language].EXPERIENCE];
+    assert.equal(lines.length, (career.match(/<article class="job">/g) ?? []).length);
+    for (const line of lines) {
+      const [, name, dates] = line.match(/^(.+?)(?:, ITS|:).*\((.+)\)$/);
+      assert.ok(career.includes(`>${name}</h3>`), name);
+      assert.ok(career.includes(`>${dates}</p>`), dates);
+    }
+  });
+
   test(`${language}: every terminal shortcut runs a known command`, () => {
     for (const [, name] of page.matchAll(/data-command="([^"]+)"/g)) assert.ok(registry.find(name), name);
   });

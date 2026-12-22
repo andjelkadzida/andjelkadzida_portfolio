@@ -1,6 +1,6 @@
 import { THEMES } from '../theme/ThemeManager.js';
 
-const NAME_COLUMN = 11;
+const NAME_COLUMN = 12;
 
 const text = (value) => ({ text: value });
 const link = ({ label, href }) => ({ text: label, href });
@@ -24,6 +24,16 @@ export function registerCommands(registry, { content, messages, themeManager, ch
       name: 'whoami',
       description: describe.whoami,
       run: () => [text(content.PROFILE.summary)],
+    })
+    .register({
+      name: 'education',
+      description: describe.education,
+      run: () => [...content.EDUCATION.map(text), link(content.CAREER_PAGE)],
+    })
+    .register({
+      name: 'experience',
+      description: describe.experience,
+      run: () => [...content.EXPERIENCE.map(text), link(content.CAREER_PAGE)],
     })
     .register({
       name: 'projects',
