@@ -685,9 +685,42 @@
   margin-left: auto;
 }
 
-/* ---------- Language hint ---------- */
-/* Fixed, because it is added after first paint and must not push the page down. */
-.language-hint {
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.site-footer .link {
+  font-size: 13px;
+}
+
+.site-footer__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-footer__copyright {
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .site-footer__copyright { margin-left: 0; }
+}
+
+/* ---------- Notices: language hint and cookie consent ---------- */
+/* Fixed, because they are added after first paint and must not push the page down. */
+.language-hint,
+.consent {
   position: fixed;
   z-index: 5;
   right: 12px;
@@ -700,11 +733,14 @@
   border: 1px solid var(--acc);
   border-radius: var(--radius-small);
   background: var(--bg);
+  font-size: 14px;
+}
+
+.language-hint {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 16px;
-  font-size: 14px;
 }
 
 .language-hint__text {
@@ -715,11 +751,44 @@
   margin-left: auto;
 }
 
-/* While it is shown, keep the footer and focused elements clear of it. */
+.consent {
+  padding: 12px 16px;
+}
+
+.consent__text {
+  margin: 0;
+}
+
+.consent__link {
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Both answers look the same on purpose, so neither is pushed. */
+.consent__actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.consent__button {
+  flex: 1;
+}
+
+/* One notice at a time. */
+body:has(.consent) .language-hint { display: none; }
+
+/* While a notice is shown, keep the footer and focused elements clear of it. */
 html:has(.language-hint) { scroll-padding-bottom: 128px; }
 body:has(.language-hint) { padding-bottom: 116px; }
 
+html:has(.consent) { scroll-padding-bottom: 236px; }
+body:has(.consent) { padding-bottom: 224px; }
+
 @media print {
-  .language-hint { display: none; }
-  body:has(.language-hint) { padding-bottom: 0; }
+  .language-hint,
+  .consent { display: none; }
+  body:has(.language-hint),
+  body:has(.consent) { padding-bottom: 0; }
 }

@@ -10,6 +10,7 @@ wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
   photography.html           Photography gallery page (served at /photography)
+  privacy.html               Privacy policy (served at /privacy)
   404.html                   Page for unknown addresses (sr/ and de/ have their own)
   _headers                   Security headers Cloudflare adds to every response
   favicon.svg
@@ -22,13 +23,14 @@ public/                      The published site
   fonts/                     Self-hosted fonts and their OFL license
   css/
     base.css                 Design tokens, the three themes, element defaults
-    layout.css               Page shell, grid, header and footer
-    components.css           Reusable components, then one block per pane
-    detail.css               Shared case-study and photography-page layout
+    layout.css               Page shell, grid and header
+    components.css           Reusable components, one block per pane, footer and notices
+    detail.css               Shared case-study, photography and privacy-page layout
   js/
     main.js                  Composition root for the home page
-    detail.js                Composition root for the photography and case-study pages
+    detail.js                Composition root for the photography, case-study and privacy pages
     theme-boot.js            Tiny blocking script that sets the theme before first paint
+    config/analytics.js      Google Tag Manager and Analytics IDs
     config/content.js        Terminal text and links, per language
     config/messages.js       Interface text (terminal, chess, greeting), per language
     core/
@@ -38,6 +40,8 @@ public/                      The published site
     features/
       keyboard-shortcuts.js  Keyboard navigation between sections and the terminal
       MobileMenu.js          Accessible compact-navigation toggle
+      notices.js             Shows the cookie question, then the language hint
+      analytics/             CookieConsent (banner) + Analytics (loads Google's tag)
       theme/                 ThemeManager (singleton, state) + ThemeSwitcher (buttons)
       hero/                  Greeting by time of day, Typewriter
       language/              LanguageHint: suggests the visitor's own language
@@ -91,6 +95,18 @@ once they close it or pick a language.
 
 When you change text on an English page, make the same change in the `sr/` and
 `de/` copies.
+
+## Analytics and consent
+
+Google Analytics runs through Google Tag Manager (IDs in `config/analytics.js`).
+Nothing is requested from Google until a visitor accepts in the cookie banner.
+The answer is kept in `localStorage`; "Cookie settings" in the footer asks again,
+and declining stops the tag and deletes its cookies. Only `andjelkadzida.dev`
+sends data, so local copies and previews stay out of the reports. The 404 pages
+have no analytics.
+
+A tag added later in Tag Manager may need its hosts in `public/_headers`, and the
+privacy pages (`privacy.html` in each language) must describe it.
 
 ## Link previews and search
 
@@ -178,6 +194,6 @@ deployments. To change the domain or the published folder, edit `wrangler.jsonc`
 
 Unknown addresses are answered with the nearest `404.html` and a 404 status
 (`not_found_handling` in `wrangler.jsonc`). `public/_headers` sets the security
-headers, including a Content Security Policy that allows only the site's own
-scripts, styles, fonts and images: anything loaded from another domain must be
-added there first.
+headers, including a Content Security Policy that allows the site's own files
+and the Google hosts Analytics needs: anything loaded from another domain must
+be added there first.

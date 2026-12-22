@@ -1,8 +1,9 @@
 # Security headers for every response. Cloudflare reads this file and does not serve it.
-# The site loads only its own scripts, styles, fonts and images, so everything is limited to 'self'.
+# Everything is limited to 'self', except the Google hosts that Google Analytics needs. Those are
+# contacted only after a visitor accepts (js/features/analytics).
 # The JSON-LD block in index.html is data, not a script the browser runs, so it is unaffected.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

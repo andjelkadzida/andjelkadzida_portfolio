@@ -11,11 +11,11 @@ import { ChessGame } from './features/chess/ChessGame.js';
 import { pieceNamesFor, puzzlesFor } from './features/chess/puzzle-translations.js';
 import { CopyButton } from './features/contact/CopyButton.js';
 import { renderGreeting } from './features/hero/Greeting.js';
-import { LanguageHint } from './features/language/LanguageHint.js';
 import { renderYearsSince } from './features/now/years-since.js';
 import { Typewriter } from './features/hero/Typewriter.js';
 import { registerKeyboardShortcuts } from './features/keyboard-shortcuts.js';
 import { registerMobileMenu } from './features/MobileMenu.js';
+import { registerNotices } from './features/notices.js';
 import { CommandRegistry } from './features/terminal/CommandRegistry.js';
 import { registerCommands } from './features/terminal/commands.js';
 import { Terminal } from './features/terminal/Terminal.js';
@@ -66,11 +66,7 @@ function start() {
 
   document.querySelectorAll('[data-copy]').forEach((button) => new CopyButton(button, { copiedLabel: messages.copied }));
   registerMobileMenu();
-  new LanguageHint({ document, storage }).show({
-    pageLanguage: language,
-    browserLanguages: navigator.languages ?? [navigator.language],
-    messages: MESSAGES,
-  });
+  registerNotices({ window, storage, language });
   registerKeyboardShortcuts();
 }
 
