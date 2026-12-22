@@ -9,6 +9,7 @@ framework, no build step. Whatever is in `public/` is what gets served.
 wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
+  experience.html            Work experience (served at /experience)
   photography.html           Photography gallery page (served at /photography)
   privacy.html               Privacy policy (served at /privacy)
   404.html                   Page for unknown addresses (sr/ and de/ have their own)
@@ -25,10 +26,10 @@ public/                      The published site
     base.css                 Design tokens, the three themes, element defaults
     layout.css               Page shell, grid and header
     components.css           Reusable components, one block per pane, footer and notices
-    detail.css               Shared case-study, photography and privacy-page layout
+    detail.css               Shared layout of every page except the home page
   js/
     main.js                  Composition root for the home page
-    detail.js                Composition root for the photography, case-study and privacy pages
+    detail.js                Composition root for every page except the home page
     theme-boot.js            Tiny blocking script that sets the theme before first paint
     config/analytics.js      Google Tag Manager and Analytics IDs
     config/content.js        Terminal text and links, per language

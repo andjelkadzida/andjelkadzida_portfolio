@@ -1,5 +1,5 @@
 /**
- * Composition root for the photography, case-study and privacy pages. They
+ * Composition root for every page except the home page. They
  * need only the notices; everything else on them is static HTML.
  */
 import { languageOf } from './config/messages.js';
