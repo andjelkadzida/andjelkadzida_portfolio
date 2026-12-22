@@ -30,7 +30,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 28px;
+  gap: 0 20px;
   font-size: 14px;
 }
 
@@ -60,7 +60,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px 28px;
+  gap: 8px 20px;
 }
 
 .site-header__menu {
@@ -70,7 +70,7 @@
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 22px;
+  gap: 0 14px;
 }
 
 .site-header .link {

@@ -414,6 +414,68 @@
   gap: 0 28px;
 }
 
+/* ---------- Experience ---------- */
+.job {
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+}
+
+.job + .job {
+  border-top: 1px dashed var(--line);
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job__dates {
+  margin: 0;
+  padding-top: 4px;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.job__company {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.job__roles {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.job__roles li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.job__project {
+  margin-top: 16px;
+}
+
+.job__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.job__summary {
+  margin: 4px 0 0;
+  max-width: 760px;
+}
+
+@media (max-width: 760px) {
+  .job { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Now ---------- */
 .facts {
   margin: 0;
@@ -453,11 +515,6 @@
 
 .about__lead + .about__lead {
   margin-top: 14px;
-}
-
-.about__aside {
-  margin: 18px 0 0;
-  color: var(--mut);
 }
 
 .about__label {
@@ -590,26 +647,28 @@
 }
 
 /* ---------- Photography ---------- */
-.photography__intro {
-  max-width: 680px;
+.photography {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px 40px;
+}
+
+.photography > .pane__footer {
+  grid-column: 1 / -1;
 }
 
 .photography__gallery {
-  column-count: 3;
-  column-gap: 20px;
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .photography__post {
   min-width: 0;
-  display: inline-block;
-  width: 100%;
-  margin: 0 0 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
   box-sizing: border-box;
   overflow: hidden;
-  break-inside: avoid;
   transition: border-color .2s, transform .2s;
 }
 
@@ -636,13 +695,13 @@
 }
 
 @media (max-width: 900px) {
-  .photography__gallery { column-count: 2; }
+  .photography { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
   .project__heading { align-items: flex-start; }
   .project__icon { width: 60px; height: 60px; }
-  .photography__gallery { column-count: 1; }
+  .photography__gallery { gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
