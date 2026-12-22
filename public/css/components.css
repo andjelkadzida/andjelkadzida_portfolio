@@ -220,6 +220,11 @@
   font-size: clamp(16px, 1.7vw, 19px);
 }
 
+/* On its own line, so swapping in the time-of-day greeting never rewraps the intro. */
+.hero__intro [data-greeting] {
+  display: block;
+}
+
 .hero__actions {
   margin-top: 28px;
   display: flex;
