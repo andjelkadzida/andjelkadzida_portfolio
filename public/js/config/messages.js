@@ -18,7 +18,7 @@ export const MESSAGES = Object.freeze({
     consent: Object.freeze({
       label: 'Cookie choice',
       text: 'I\'d like to use Google Analytics cookies to see how people use this site. Nothing is loaded from Google unless you accept.',
-      privacy: 'Privacy notice',
+      privacy: 'Privacy policy',
       accept: 'Accept',
       decline: 'Decline',
     }),
@@ -63,7 +63,7 @@ export const MESSAGES = Object.freeze({
     consent: Object.freeze({
       label: 'Izbor kolačića',
       text: 'Volela bih da uz kolačiće Google Analytics-a vidim kako posetioci koriste ovaj sajt. Ništa se ne učitava sa Google-a dok ne prihvatiš.',
-      privacy: 'Obaveštenje o privatnosti',
+      privacy: 'Politika privatnosti',
       accept: 'Prihvati',
       decline: 'Odbij',
     }),
@@ -107,7 +107,7 @@ export const MESSAGES = Object.freeze({
     consent: Object.freeze({
       label: 'Cookie-Auswahl',
       text: 'Ich möchte mit Cookies von Google Analytics sehen, wie diese Website genutzt wird. Ohne deine Zustimmung wird nichts von Google geladen.',
-      privacy: 'Datenschutzhinweise',
+      privacy: 'Datenschutzerklärung',
       accept: 'Akzeptieren',
       decline: 'Ablehnen',
     }),

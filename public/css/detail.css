@@ -46,6 +46,10 @@
   line-height: 1;
 }
 
+.detail-title--long {
+  font-size: clamp(28px, 6vw, 56px);
+}
+
 .detail-lead {
   max-width: 680px;
   margin: 0;
@@ -87,6 +91,16 @@
 
 .detail-card p + p {
   margin-top: 12px;
+}
+
+/* Paragraphs and lists mixed in one card. */
+.detail-card--text > * + p,
+.detail-card--text > p + ul {
+  margin-top: 12px;
+}
+
+.detail-card--text > h2 + p {
+  margin-top: 0;
 }
 
 .detail-list {

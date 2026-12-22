@@ -10,7 +10,7 @@ wrangler.jsonc               Cloudflare deployment settings
 public/                      The published site
   index.html                 Page content and structure only
   photography.html           Photography gallery page (served at /photography)
-  privacy.html               Privacy notice (served at /privacy)
+  privacy.html               Privacy policy (served at /privacy)
   404.html                   Page for unknown addresses (sr/ and de/ have their own)
   _headers                   Security headers Cloudflare adds to every response
   favicon.svg
