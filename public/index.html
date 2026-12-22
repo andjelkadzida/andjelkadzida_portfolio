@@ -73,6 +73,7 @@
         data-menu-toggle>Menu</button>
       <div id="header-controls" class="site-header__controls" data-header-controls>
         <nav class="site-nav" aria-label="Main">
+          <a class="link link--arrow" href="#experience">Experience</a>
           <a class="link link--arrow" href="#projects">Projects</a>
           <a class="link link--arrow" href="#about">About</a>
           <a class="link link--arrow" href="photography.html">Photography</a>
@@ -111,6 +112,55 @@
           <a class="button button--secondary" href="https://github.com/andjelkadzida">-&gt; GitHub</a>
           <a class="button button--secondary" href="https://linkedin.com/in/andjelkadzida">-&gt; LinkedIn</a>
         </div>
+      </section>
+
+      <section id="experience" class="pane col-12" tabindex="-1">
+        <h2 class="pane__title">Experience</h2>
+        <article class="job">
+          <p class="job__dates">Nov 2023 – present</p>
+          <div class="job__body">
+            <h3 class="job__company">Clarivate</h3>
+            <ul class="job__roles">
+              <li>Salesforce Developer</li>
+            </ul>
+            <p class="job__summary">Working on IPfolio, a product for managing intellectual property, sold on Salesforce AppExchange.</p>
+            <ul class="job__list">
+              <li>Own features from scoping to packaged release: data model, Apex, Lightning Web Components and tests, across patents, trademarks and invention disclosures.</li>
+              <li>Extend the engine that turns each country's legal rules into deadlines and tasks.</li>
+              <li>Build Apex integrations that sync portfolios with patent-office data.</li>
+              <li>Keep the package secure, backwards-compatible and up to date with every Salesforce release.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="job__dates">Sep 2021 – Nov 2023</p>
+          <div class="job__body">
+            <h3 class="job__company">Comtrade 360</h3>
+            <ul class="job__roles">
+              <li>Software Engineer <span class="muted">Feb 2023 – Nov 2023</span></li>
+              <li>Software Developer <span class="muted">May 2022 – Feb 2023</span></li>
+              <li>Junior Software Developer <span class="muted">Sep 2021 – May 2022</span></li>
+            </ul>
+            <p class="job__summary">Worked on projects for Hewlett Packard Enterprise (HPE).</p>
+            <ul class="job__list">
+              <li>Built knowledge-article search and filtering on Salesforce with Apex, Lightning Web Components and Aura.</li>
+              <li>Built the search and filtering interface for HPE GreenLake with React, TypeScript and Coveo Headless, tested with Jest.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="job__dates">Sep 2020 – Sep 2021</p>
+          <div class="job__body">
+            <h3 class="job__company">HYCU Inc.</h3>
+            <ul class="job__roles">
+              <li>Junior Software Developer <span class="muted">Nov 2020 – Sep 2021</span></li>
+              <li>Software Developer Intern <span class="muted">Sep 2020 – Nov 2020</span></li>
+            </ul>
+            <ul class="job__list">
+              <li>Built full-stack features for HPE Support Center with Java, Spring Boot, React and Coveo.</li>
+            </ul>
+          </div>
+        </article>
       </section>
 
       <section id="projects" class="pane col-8" tabindex="-1">
@@ -283,10 +333,6 @@
             <dd>Serbian, English, German</dd>
           </div>
           <div class="facts__row">
-            <dt>Focus</dt>
-            <dd>Clean architecture, testing, accessibility</dd>
-          </div>
-          <div class="facts__row">
             <dt>Built</dt>
             <dd>2 mobile apps, 1 browser extension and 1 open-source package</dd>
           </div>
@@ -297,34 +343,6 @@
         </dl>
         <div class="pane__footer">
           <a class="link link--arrow" href="https://www.salesforce.com/trailblazer/adzida12">Trailhead profile</a>
-        </div>
-      </section>
-
-      <section class="pane col-12 terminal-pane" data-terminal>
-        <h2 class="pane__title">Terminal</h2>
-        <p class="terminal__fallback terminal__help" data-terminal-fallback>The interactive terminal needs JavaScript.
-          Use the site navigation and links to explore the portfolio.</p>
-        <div data-terminal-ui hidden>
-          <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
-          <form class="terminal__form" data-terminal-form>
-            <span class="terminal__prompt accent" aria-hidden="true">$</span>
-            <input class="terminal__input" type="text" aria-label="Command"
-              aria-describedby="terminal-help terminal-suggestions" placeholder="Type help and press Enter"
-              autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
-            <button type="submit" class="chip">Run</button>
-          </form>
-          <p id="terminal-help" class="terminal__help">Up/Down: history · Tab: complete a unique command</p>
-          <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
-          <div class="terminal__shortcuts">
-            <span class="muted small">Or tap:</span>
-            <button type="button" class="chip" data-command="whoami">whoami</button>
-            <button type="button" class="chip" data-command="projects">projects</button>
-            <button type="button" class="chip" data-command="stack">stack</button>
-            <button type="button" class="chip" data-command="hobbies">hobbies</button>
-            <button type="button" class="chip" data-command="contact">contact</button>
-            <button type="button" class="chip" data-command="theme">theme</button>
-            <button type="button" class="chip" data-command="clear">clear</button>
-          </div>
         </div>
       </section>
 
@@ -379,70 +397,63 @@
         </div>
       </section>
 
-      <section id="photography" class="pane col-12">
+      <section class="pane col-12 terminal-pane" data-terminal>
+        <h2 class="pane__title">Terminal</h2>
+        <p class="terminal__fallback terminal__help" data-terminal-fallback>The interactive terminal needs JavaScript.
+          Use the site navigation and links to explore the portfolio.</p>
+        <div data-terminal-ui hidden>
+          <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
+          <form class="terminal__form" data-terminal-form>
+            <span class="terminal__prompt accent" aria-hidden="true">$</span>
+            <input class="terminal__input" type="text" aria-label="Command"
+              aria-describedby="terminal-help terminal-suggestions" placeholder="Type help and press Enter"
+              autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
+            <button type="submit" class="chip">Run</button>
+          </form>
+          <p id="terminal-help" class="terminal__help">Up/Down: history · Tab: complete a unique command</p>
+          <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
+          <div class="terminal__shortcuts">
+            <span class="muted small">Or tap:</span>
+            <button type="button" class="chip" data-command="whoami">whoami</button>
+            <button type="button" class="chip" data-command="projects">projects</button>
+            <button type="button" class="chip" data-command="stack">stack</button>
+            <button type="button" class="chip" data-command="hobbies">hobbies</button>
+            <button type="button" class="chip" data-command="contact">contact</button>
+            <button type="button" class="chip" data-command="theme">theme</button>
+            <button type="button" class="chip" data-command="clear">clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="photography" class="pane col-12 photography">
         <h2 class="pane__title">Photography</h2>
-        <p class="photography__intro">Away from the keyboard, I enjoy amateur photography. Here are a few photos
-          from my Instagram.</p>
+        <p class="photography__intro">Away from the keyboard, I enjoy amateur photography. Here are two photos from my Instagram.</p>
         <div class="photography__gallery">
           <a class="photography__post" href="https://www.instagram.com/p/DIb6Btmonrb/" target="_blank" rel="noopener noreferrer">
             <span class="photography__preview">
               <picture>
                 <source srcset="images/photography/photo-1-360.webp 360w, images/photography/photo-1-720.webp 720w,
-                    images/photography/photo-1.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                    images/photography/photo-1.webp 1080w" sizes="(max-width: 900px) 45vw, 360px" type="image/webp">
                 <img class="photography__image" src="images/photography/photo-1-720.jpg"
                   srcset="images/photography/photo-1-360.jpg 360w, images/photography/photo-1-720.jpg 720w,
-                    images/photography/photo-1.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="A bee collecting pollen from a yellow dandelion" width="1080"
+                    images/photography/photo-1.jpg 1080w" sizes="(max-width: 900px) 45vw, 360px" alt="A bee collecting pollen from a yellow dandelion" width="1080"
                   height="1080" loading="lazy" decoding="async">
               </picture>
             </span>
-            <span class="photography__label link link--arrow">View photo 1 on Instagram</span>
+            <span class="photography__label link link--arrow">Bee on a dandelion</span>
           </a>
           <a class="photography__post" href="https://www.instagram.com/p/DDm4gU_s47L/" target="_blank" rel="noopener noreferrer">
             <span class="photography__preview">
               <picture>
                 <source srcset="images/photography/photo-2-360.webp 360w, images/photography/photo-2-720.webp 720w,
-                    images/photography/photo-2.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                    images/photography/photo-2.webp 1080w" sizes="(max-width: 900px) 45vw, 360px" type="image/webp">
                 <img class="photography__image" src="images/photography/photo-2-720.jpg"
                   srcset="images/photography/photo-2-360.jpg 360w, images/photography/photo-2-720.jpg 720w,
-                    images/photography/photo-2.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="A white Orthodox church beneath a clear blue sky" width="1080"
+                    images/photography/photo-2.jpg 1080w" sizes="(max-width: 900px) 45vw, 360px" alt="A white Orthodox church beneath a clear blue sky" width="1080"
                   height="1080" loading="lazy" decoding="async">
               </picture>
             </span>
-            <span class="photography__label link link--arrow">View photo 2 on Instagram</span>
-          </a>
-          <a class="photography__post" href="https://www.instagram.com/p/C-VdwiQsGk5/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview">
-              <picture>
-                <source srcset="images/photography/photo-3-360.webp 360w, images/photography/photo-3-720.webp 720w,
-                    images/photography/photo-3.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
-                <img class="photography__image" src="images/photography/photo-3-720.jpg"
-                  srcset="images/photography/photo-3-360.jpg 360w, images/photography/photo-3-720.jpg 720w,
-                    images/photography/photo-3.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="A cobblestone street lined with colourful houses" width="1080"
-                  height="1350" loading="lazy" decoding="async">
-              </picture>
-            </span>
-            <span class="photography__label link link--arrow">View photo 3 on Instagram</span>
-          </a>
-          <a class="photography__post" href="https://www.instagram.com/p/DAEUqS7sVkz/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview">
-              <picture>
-                <source srcset="images/photography/photo-4-360.webp 360w, images/photography/photo-4-720.webp 720w,
-                    images/photography/photo-4.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
-                <img class="photography__image" src="images/photography/photo-4-720.jpg"
-                  srcset="images/photography/photo-4-360.jpg 360w, images/photography/photo-4-720.jpg 720w,
-                    images/photography/photo-4.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="Two Serbian players walking across the court at the Davis Cup in Belgrade"
-                  width="1080" height="1080" loading="lazy" decoding="async">
-              </picture>
-            </span>
-            <span class="photography__label link link--arrow">View photo 4 on Instagram</span>
+            <span class="photography__label link link--arrow">White church, blue sky</span>
           </a>
         </div>
         <div class="pane__footer">

@@ -73,6 +73,7 @@
         data-menu-toggle>Meni</button>
       <div id="header-controls" class="site-header__controls" data-header-controls>
         <nav class="site-nav" aria-label="Glavna navigacija">
+          <a class="link link--arrow" href="#experience">Iskustvo</a>
           <a class="link link--arrow" href="#projects">Projekti</a>
           <a class="link link--arrow" href="#about">O meni</a>
           <a class="link link--arrow" href="photography.html">Fotografija</a>
@@ -109,6 +110,55 @@
           <a class="button button--secondary" href="https://github.com/andjelkadzida">-&gt; GitHub</a>
           <a class="button button--secondary" href="https://linkedin.com/in/andjelkadzida">-&gt; LinkedIn</a>
         </div>
+      </section>
+
+      <section id="experience" class="pane col-12" tabindex="-1">
+        <h2 class="pane__title">Radno iskustvo</h2>
+        <article class="job">
+          <p class="job__dates">nov. 2023 – danas</p>
+          <div class="job__body">
+            <h3 class="job__company">Clarivate</h3>
+            <ul class="job__roles">
+              <li>Salesforce Developer</li>
+            </ul>
+            <p class="job__summary">Radim na proizvodu IPfolio za upravljanje intelektualnom svojinom, dostupnom na Salesforce AppExchange-u.</p>
+            <ul class="job__list">
+              <li>Vodim funkcionalnosti od definisanja zahteva do objavljivanja: model podataka, Apex, Lightning Web Components i testovi, za patente, žigove i prijave pronalazaka.</li>
+              <li>Proširujem sistem koji zakonska pravila pojedinačnih zemalja pretvara u rokove i zadatke.</li>
+              <li>Pravim Apex integracije koje usklađuju portfolije sa podacima zavoda za patente.</li>
+              <li>Održavam paket bezbednim, kompatibilnim sa ranijim verzijama i usklađenim sa svakim novim izdanjem Salesforce-a.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="job__dates">sept. 2021 – nov. 2023</p>
+          <div class="job__body">
+            <h3 class="job__company">Comtrade 360</h3>
+            <ul class="job__roles">
+              <li>Software Engineer <span class="muted">feb. 2023 – nov. 2023</span></li>
+              <li>Software Developer <span class="muted">maj 2022 – feb. 2023</span></li>
+              <li>Junior Software Developer <span class="muted">sept. 2021 – maj 2022</span></li>
+            </ul>
+            <p class="job__summary">Radila sam na projektima za Hewlett Packard Enterprise (HPE).</p>
+            <ul class="job__list">
+              <li>Napravila sam pretragu i filtriranje članaka iz baze znanja na Salesforce-u, uz Apex, Lightning Web Components i Auru.</li>
+              <li>Napravila sam interfejs za pretragu i filtriranje za HPE GreenLake, uz React, TypeScript i Coveo Headless, sa Jest testovima.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="job__dates">sept. 2020 – sept. 2021</p>
+          <div class="job__body">
+            <h3 class="job__company">HYCU Inc.</h3>
+            <ul class="job__roles">
+              <li>Junior Software Developer <span class="muted">nov. 2020 – sept. 2021</span></li>
+              <li>Software Developer Intern <span class="muted">sept. 2020 – nov. 2020</span></li>
+            </ul>
+            <ul class="job__list">
+              <li>Razvijala sam full-stack funkcionalnosti za HPE Support Center, uz Javu, Spring Boot, React i Coveo.</li>
+            </ul>
+          </div>
+        </article>
       </section>
 
       <section id="projects" class="pane col-8" tabindex="-1">
@@ -276,10 +326,6 @@
             <dd>srpski, engleski, nemački</dd>
           </div>
           <div class="facts__row">
-            <dt>Fokus</dt>
-            <dd>Čista arhitektura, testiranje, pristupačnost</dd>
-          </div>
-          <div class="facts__row">
             <dt>Napravila</dt>
             <dd>2 mobilne aplikacije, 1 ekstenzija za pregledač i 1 open-source paket</dd>
           </div>
@@ -290,33 +336,6 @@
         </dl>
         <div class="pane__footer">
           <a class="link link--arrow" href="https://www.salesforce.com/trailblazer/adzida12">Trailhead profil</a>
-        </div>
-      </section>
-
-      <section class="pane col-12 terminal-pane" data-terminal>
-        <h2 class="pane__title">Terminal</h2>
-        <p class="terminal__fallback terminal__help" data-terminal-fallback>Za interaktivni terminal potreban je JavaScript. Portfolio možeš da istražiš preko navigacije i linkova.</p>
-        <div data-terminal-ui hidden>
-          <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
-          <form class="terminal__form" data-terminal-form>
-            <span class="terminal__prompt accent" aria-hidden="true">$</span>
-            <input class="terminal__input" type="text" aria-label="Komanda"
-              aria-describedby="terminal-help terminal-suggestions" placeholder="Ukucaj help i pritisni Enter"
-              autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
-            <button type="submit" class="chip">Pokreni</button>
-          </form>
-          <p id="terminal-help" class="terminal__help">Gore/dole: istorija · Tab: dovrši jedinstvenu komandu</p>
-          <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
-          <div class="terminal__shortcuts">
-            <span class="muted small">Ili dodirni:</span>
-            <button type="button" class="chip" data-command="whoami">whoami</button>
-            <button type="button" class="chip" data-command="projects">projects</button>
-            <button type="button" class="chip" data-command="stack">stack</button>
-            <button type="button" class="chip" data-command="hobbies">hobbies</button>
-            <button type="button" class="chip" data-command="contact">contact</button>
-            <button type="button" class="chip" data-command="theme">theme</button>
-            <button type="button" class="chip" data-command="clear">clear</button>
-          </div>
         </div>
       </section>
 
@@ -368,69 +387,62 @@
         </div>
       </section>
 
-      <section id="photography" class="pane col-12">
+      <section class="pane col-12 terminal-pane" data-terminal>
+        <h2 class="pane__title">Terminal</h2>
+        <p class="terminal__fallback terminal__help" data-terminal-fallback>Za interaktivni terminal potreban je JavaScript. Portfolio možeš da istražiš preko navigacije i linkova.</p>
+        <div data-terminal-ui hidden>
+          <div class="terminal__log" role="log" aria-live="polite" data-terminal-log></div>
+          <form class="terminal__form" data-terminal-form>
+            <span class="terminal__prompt accent" aria-hidden="true">$</span>
+            <input class="terminal__input" type="text" aria-label="Komanda"
+              aria-describedby="terminal-help terminal-suggestions" placeholder="Ukucaj help i pritisni Enter"
+              autocomplete="off" autocapitalize="off" spellcheck="false" data-terminal-input>
+            <button type="submit" class="chip">Pokreni</button>
+          </form>
+          <p id="terminal-help" class="terminal__help">Gore/dole: istorija · Tab: dovrši jedinstvenu komandu</p>
+          <p id="terminal-suggestions" class="terminal__help" aria-live="polite" data-terminal-suggestions></p>
+          <div class="terminal__shortcuts">
+            <span class="muted small">Ili dodirni:</span>
+            <button type="button" class="chip" data-command="whoami">whoami</button>
+            <button type="button" class="chip" data-command="projects">projects</button>
+            <button type="button" class="chip" data-command="stack">stack</button>
+            <button type="button" class="chip" data-command="hobbies">hobbies</button>
+            <button type="button" class="chip" data-command="contact">contact</button>
+            <button type="button" class="chip" data-command="theme">theme</button>
+            <button type="button" class="chip" data-command="clear">clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="photography" class="pane col-12 photography">
         <h2 class="pane__title">Fotografija</h2>
-        <p class="photography__intro">Kad nisam za tastaturom, bavim se amaterskom fotografijom. Evo nekoliko fotografija sa mog Instagrama.</p>
+        <p class="photography__intro">Kad nisam za tastaturom, bavim se amaterskom fotografijom. Evo dve fotografije sa mog Instagrama.</p>
         <div class="photography__gallery">
           <a class="photography__post" href="https://www.instagram.com/p/DIb6Btmonrb/" target="_blank" rel="noopener noreferrer">
             <span class="photography__preview">
               <picture>
                 <source srcset="../images/photography/photo-1-360.webp 360w, ../images/photography/photo-1-720.webp 720w,
-                    ../images/photography/photo-1.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                    ../images/photography/photo-1.webp 1080w" sizes="(max-width: 900px) 45vw, 360px" type="image/webp">
                 <img class="photography__image" src="../images/photography/photo-1-720.jpg"
                   srcset="../images/photography/photo-1-360.jpg 360w, ../images/photography/photo-1-720.jpg 720w,
-                    ../images/photography/photo-1.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="Pčela skuplja polen sa žutog maslačka" width="1080"
+                    ../images/photography/photo-1.jpg 1080w" sizes="(max-width: 900px) 45vw, 360px" alt="Pčela skuplja polen sa žutog maslačka" width="1080"
                   height="1080" loading="lazy" decoding="async">
               </picture>
             </span>
-            <span class="photography__label link link--arrow">Pogledaj fotografiju 1 na Instagramu</span>
+            <span class="photography__label link link--arrow">Pčela na maslačku</span>
           </a>
           <a class="photography__post" href="https://www.instagram.com/p/DDm4gU_s47L/" target="_blank" rel="noopener noreferrer">
             <span class="photography__preview">
               <picture>
                 <source srcset="../images/photography/photo-2-360.webp 360w, ../images/photography/photo-2-720.webp 720w,
-                    ../images/photography/photo-2.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
+                    ../images/photography/photo-2.webp 1080w" sizes="(max-width: 900px) 45vw, 360px" type="image/webp">
                 <img class="photography__image" src="../images/photography/photo-2-720.jpg"
                   srcset="../images/photography/photo-2-360.jpg 360w, ../images/photography/photo-2-720.jpg 720w,
-                    ../images/photography/photo-2.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="Bela pravoslavna crkva pod vedrim plavim nebom" width="1080"
+                    ../images/photography/photo-2.jpg 1080w" sizes="(max-width: 900px) 45vw, 360px" alt="Bela pravoslavna crkva pod vedrim plavim nebom" width="1080"
                   height="1080" loading="lazy" decoding="async">
               </picture>
             </span>
-            <span class="photography__label link link--arrow">Pogledaj fotografiju 2 na Instagramu</span>
-          </a>
-          <a class="photography__post" href="https://www.instagram.com/p/C-VdwiQsGk5/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview">
-              <picture>
-                <source srcset="../images/photography/photo-3-360.webp 360w, ../images/photography/photo-3-720.webp 720w,
-                    ../images/photography/photo-3.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
-                <img class="photography__image" src="../images/photography/photo-3-720.jpg"
-                  srcset="../images/photography/photo-3-360.jpg 360w, ../images/photography/photo-3-720.jpg 720w,
-                    ../images/photography/photo-3.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="Kaldrmisana ulica sa šarenim kućama" width="1080"
-                  height="1350" loading="lazy" decoding="async">
-              </picture>
-            </span>
-            <span class="photography__label link link--arrow">Pogledaj fotografiju 3 na Instagramu</span>
-          </a>
-          <a class="photography__post" href="https://www.instagram.com/p/DAEUqS7sVkz/" target="_blank" rel="noopener noreferrer">
-            <span class="photography__preview">
-              <picture>
-                <source srcset="../images/photography/photo-4-360.webp 360w, ../images/photography/photo-4-720.webp 720w,
-                    ../images/photography/photo-4.webp 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" type="image/webp">
-                <img class="photography__image" src="../images/photography/photo-4-720.jpg"
-                  srcset="../images/photography/photo-4-360.jpg 360w, ../images/photography/photo-4-720.jpg 720w,
-                    ../images/photography/photo-4.jpg 1080w" sizes="(max-width: 480px) calc(100vw - 74px),
-                    (max-width: 900px) 45vw, 340px" alt="Dvojica srpskih tenisera hodaju po terenu na Dejvis kupu u Beogradu"
-                  width="1080" height="1080" loading="lazy" decoding="async">
-              </picture>
-            </span>
-            <span class="photography__label link link--arrow">Pogledaj fotografiju 4 na Instagramu</span>
+            <span class="photography__label link link--arrow">Bela crkva, plavo nebo</span>
           </a>
         </div>
         <div class="pane__footer">
