@@ -414,68 +414,6 @@
   gap: 0 28px;
 }
 
-/* ---------- Experience ---------- */
-.job {
-  padding: 22px 0;
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 4px 24px;
-}
-
-.job + .job {
-  border-top: 1px dashed var(--line);
-}
-
-.job:last-child {
-  padding-bottom: 0;
-}
-
-.job__dates {
-  margin: 0;
-  padding-top: 4px;
-  color: var(--mut);
-  font-size: 14px;
-}
-
-.job__company {
-  margin: 0;
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.job__roles {
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-}
-
-.job__roles li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-}
-
-.job__project {
-  margin-top: 16px;
-}
-
-.job__name {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.job__summary {
-  margin: 4px 0 0;
-  max-width: 760px;
-}
-
-@media (max-width: 760px) {
-  .job { grid-template-columns: minmax(0, 1fr); }
-}
-
 /* ---------- Now ---------- */
 .facts {
   margin: 0;
