@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { CONTENT } from '../public/js/config/content.js';
 import { LANGUAGES, MESSAGES } from '../public/js/config/messages.js';
@@ -20,7 +20,7 @@ for (const language of LANGUAGES) {
   });
 
   test(`${language}: the stack in the terminal matches the page`, () => {
-    for (const line of run('stack')) {
+    for (const line of CONTENT[language].STACK) {
       assert.ok(page.includes(`<dd>${line.split(/:\s+/)[1]}</dd>`), line);
     }
   });
@@ -33,6 +33,18 @@ for (const language of LANGUAGES) {
       const [, name, dates] = line.match(/^(.+?)(?:, ITS|:).*\((.+)\)$/);
       assert.ok(career.includes(`>${name}</h3>`), name);
       assert.ok(career.includes(`>${dates}</p>`), dates);
+    }
+  });
+
+  test(`${language}: terminal answers link to pages that exist`, () => {
+    const folder = new URL(`../public/${language === 'en' ? '' : `${language}/`}`, import.meta.url);
+    for (const name of ['whoami', 'education', 'experience', 'projects', 'stack', 'hobbies']) {
+      const links = registry.find(name).run([]).filter((line) => line.href).map((line) => line.href);
+      assert.ok(links.length > 0, `${name} has no link`);
+      for (const href of links) {
+        if (href.startsWith('#')) assert.ok(page.includes(`id="${href.slice(1)}"`), href);
+        else assert.ok(existsSync(new URL(href, folder)), href);
+      }
     }
   });
 

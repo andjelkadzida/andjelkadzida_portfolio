@@ -23,7 +23,7 @@ export function registerCommands(registry, { content, messages, themeManager, ch
     .register({
       name: 'whoami',
       description: describe.whoami,
-      run: () => [text(content.PROFILE.summary)],
+      run: () => [text(content.PROFILE.summary), link(content.ABOUT_SECTION)],
     })
     .register({
       name: 'education',
@@ -44,12 +44,12 @@ export function registerCommands(registry, { content, messages, themeManager, ch
     .register({
       name: 'stack',
       description: describe.stack,
-      run: () => content.STACK.map(text),
+      run: () => [...content.STACK.map(text), link(content.CAREER_PAGE)],
     })
     .register({
       name: 'hobbies',
       description: describe.hobbies,
-      run: () => [text(content.HOBBIES)],
+      run: () => [text(content.HOBBIES), link(content.PHOTO_PAGE)],
     })
     .register({
       name: 'contact',
