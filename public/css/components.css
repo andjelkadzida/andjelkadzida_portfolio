@@ -515,11 +515,6 @@
   margin-top: 14px;
 }
 
-.about__aside {
-  margin: 18px 0 0;
-  color: var(--mut);
-}
-
 .about__label {
   margin-top: 20px;
   color: var(--mut);
