@@ -18,8 +18,7 @@ const CONTACT = Object.freeze([
 
 const STACK_VALUES = Object.freeze([
   'Apex, Lightning Web Components, SOQL, Flows',
-  'Java, Spring Boot, React, TypeScript',
-  'Flutter, Dart, Android, iOS',
+  'Java, Spring Boot, React, TypeScript, Flutter, Dart, Android, iOS',
 ]);
 
 /** Lines up "Label:  value" rows the way a terminal would. */
@@ -40,7 +39,8 @@ export const CONTENT = Object.freeze({
       { label: 'VApp: tour guide app for Valjevo (Android, iOS)', href: LINKS.vapp },
       { label: 'Kviz, pliz!: quiz game (Android)', href: LINKS.kvizPliz },
     ]),
-    STACK: stackLines(['Daily', 'Also', 'Fun']),
+    STACK: stackLines(['Daily', 'Also']),
+    HOBBIES: 'Arduino, photography, chess, Lego',
     CONTACT,
   }),
   sr: Object.freeze({
@@ -54,7 +54,8 @@ export const CONTENT = Object.freeze({
       { label: 'VApp: turistički vodič kroz Valjevo (Android, iOS)', href: LINKS.vapp },
       { label: 'Kviz, pliz!: kviz igra (Android)', href: LINKS.kvizPliz },
     ]),
-    STACK: stackLines(['Svakodnevno', 'Takođe', 'Iz hobija']),
+    STACK: stackLines(['Svakodnevno', 'Takođe']),
+    HOBBIES: 'Arduino, fotografija, šah, Lego',
     CONTACT,
   }),
   de: Object.freeze({
@@ -68,7 +69,8 @@ export const CONTENT = Object.freeze({
       { label: 'VApp: Stadtführer-App für Valjevo (Android, iOS)', href: LINKS.vapp },
       { label: 'Kviz, pliz!: Quizspiel (Android)', href: LINKS.kvizPliz },
     ]),
-    STACK: stackLines(['Täglich', 'Außerdem', 'Hobby']),
+    STACK: stackLines(['Täglich', 'Außerdem']),
+    HOBBIES: 'Arduino, Fotografie, Schach, Lego',
     CONTACT,
   }),
 });

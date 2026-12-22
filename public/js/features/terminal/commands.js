@@ -37,6 +37,11 @@ export function registerCommands(registry, { content, messages, themeManager, ch
       run: () => content.STACK.map(text),
     })
     .register({
+      name: 'hobbies',
+      description: describe.hobbies,
+      run: () => [text(content.HOBBIES)],
+    })
+    .register({
       name: 'contact',
       aliases: ['email'],
       description: describe.contact,
