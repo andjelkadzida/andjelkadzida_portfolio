@@ -43,7 +43,7 @@ for (const language of LANGUAGES) {
       assert.ok(links.length > 0, `${name} has no link`);
       for (const href of links) {
         if (href.startsWith('#')) assert.ok(page.includes(`id="${href.slice(1)}"`), href);
-        else assert.ok(existsSync(new URL(href, folder)), href);
+        else assert.ok(existsSync(new URL(`${href}.html`, folder)), href);
       }
     }
   });

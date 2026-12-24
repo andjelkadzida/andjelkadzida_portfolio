@@ -18,7 +18,7 @@ export function registerNotices({ window, storage, language }) {
     storage,
     analytics: new Analytics({ window, config: ANALYTICS }),
     messages: MESSAGES[language].consent,
-    privacyHref: language === DEFAULT_LANGUAGE ? '/privacy.html' : `/${language}/privacy.html`,
+    privacyHref: language === DEFAULT_LANGUAGE ? '/privacy' : `/${language}/privacy`,
   }).start({
     onDecided: () => {
       if (hintOffered) return;

@@ -135,13 +135,19 @@ reaches 3:1; `--line` is for decorative lines only.
 
 ## Running locally
 
-ES modules do not load from `file://`, so serve the folder:
+ES modules do not load from `file://`, and links between pages leave out `.html`
+(`/experience`, not `/experience.html`), so use a server that handles both the way
+Cloudflare does:
 
 ```
-python3 -m http.server 8000 --directory public
+npx wrangler dev
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8787.
+
+Write new links the same way: `experience`, `../`, `../#projects`. Cloudflare redirects
+the `.html` addresses, and Google Search Console reports each one it finds as "Page with
+redirect". `tests/pages.test.mjs` fails if a page links to one.
 
 Smooth scrolling uses native browser behavior, with reduced-motion preferences
 respected by the stylesheet and scroll helpers. Fonts are served locally from
