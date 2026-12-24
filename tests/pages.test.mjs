@@ -27,7 +27,14 @@ const withoutSwitcher = (html) => html
   .replace(/<nav class="language-switcher"[\s\S]*?<\/nav>/, '')
   .replace(/<link rel="canonical" href="[^"]+">/, '');
 
-/** Links and image sources, resolved to site paths and with the language folder removed. */
+/** The file Cloudflare serves for a clean address: "sr/" is sr/index.html, "experience" is experience.html. */
+function servedFile(address) {
+  const [path, fragment] = address.split('#');
+  const file = path.endsWith('/') ? `${path}index.html` : posix.extname(path) ? path : `${path}.html`;
+  return fragment === undefined ? file : `${file}#${fragment}`;
+}
+
+/** Links and image sources, resolved to site files and with the language folder removed. */
 function targets(html, page, language) {
   const folder = posix.dirname(page);
   const values = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
@@ -36,7 +43,8 @@ function targets(html, page, language) {
   }
   return values.map((value) => {
     if (/^(https?:|mailto:|#)/.test(value)) return value;
-    const resolved = value.startsWith('/') ? value.slice(1) : posix.normalize(posix.join(folder, value));
+    const file = servedFile(value);
+    const resolved = file.startsWith('/') ? file.slice(1) : posix.normalize(posix.join(folder, file));
     const unprefixed = language ? resolved.replace(new RegExp(`^${language}/`), '') : resolved;
     return unprefixed.replace(/-(en|sr|de)-(\d+\.\w+)$/, '-xx-$2');
   }).sort();
@@ -70,6 +78,14 @@ test('every local link and image exists', () => {
     }
   }
   assert.deepEqual(missing, []);
+});
+
+test('local links use the clean addresses, because .html ones redirect', () => {
+  for (const page of allPages()) {
+    const redirecting = [...read(page).matchAll(/href="([^"]+)"/g)].map((match) => match[1])
+      .filter((href) => /\.html(?:#|$)/.test(href) && (!/^https?:/.test(href) || href.startsWith('https://andjelkadzida.dev/')));
+    assert.deepEqual(redirecting, [], `${page}: drop .html from these links`);
+  }
 });
 
 const allPages = () => [...englishPages(), ...TRANSLATIONS.flatMap((language) => englishPages().map((page) => `${language}/${page}`))];

@@ -5,10 +5,10 @@
 
 // The case studies, relative to the home page of each language. They link on to the stores.
 const LINKS = Object.freeze({
-  devflip: 'projects/devflip.html',
-  fluentTts: 'projects/fluent-tts.html',
-  vapp: 'projects/vapp.html',
-  kvizPliz: 'projects/kviz-pliz.html',
+  devflip: 'projects/devflip',
+  fluentTts: 'projects/fluent-tts',
+  vapp: 'projects/vapp',
+  kvizPliz: 'projects/kviz-pliz',
 });
 
 const CONTACT = Object.freeze([
@@ -44,8 +44,8 @@ export const CONTENT = Object.freeze({
       'HYCU Inc.: Junior Software Developer, Software Developer Intern (Sep 2020 – Sep 2021)',
     ]),
     ABOUT_SECTION: { label: 'About me', href: '#about' },
-    CAREER_PAGE: { label: 'Education and experience', href: 'experience.html' },
-    PHOTO_PAGE: { label: 'Photography', href: 'photography.html' },
+    CAREER_PAGE: { label: 'Education and experience', href: 'experience' },
+    PHOTO_PAGE: { label: 'Photography', href: 'photography' },
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: one-keystroke dev setup for Salesforce orgs (Chrome, Firefox, Safari)', href: LINKS.devflip },
       { label: 'fluent_tts: text-to-speech plugin for Flutter', href: LINKS.fluentTts },
@@ -71,8 +71,8 @@ export const CONTENT = Object.freeze({
       'HYCU Inc.: Junior Software Developer, Software Developer Intern (sept. 2020 – sept. 2021)',
     ]),
     ABOUT_SECTION: { label: 'O meni', href: '#about' },
-    CAREER_PAGE: { label: 'Obrazovanje i iskustvo', href: 'experience.html' },
-    PHOTO_PAGE: { label: 'Fotografija', href: 'photography.html' },
+    CAREER_PAGE: { label: 'Obrazovanje i iskustvo', href: 'experience' },
+    PHOTO_PAGE: { label: 'Fotografija', href: 'photography' },
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: priprema Salesforce orga za razvoj jednom prečicom (Chrome, Firefox, Safari)', href: LINKS.devflip },
       { label: 'fluent_tts: Flutter plugin za pretvaranje teksta u govor', href: LINKS.fluentTts },
@@ -98,8 +98,8 @@ export const CONTENT = Object.freeze({
       'HYCU Inc.: Junior Software Developer, Software Developer Intern (Sept. 2020 – Sept. 2021)',
     ]),
     ABOUT_SECTION: { label: 'Über mich', href: '#about' },
-    CAREER_PAGE: { label: 'Studium und Erfahrung', href: 'experience.html' },
-    PHOTO_PAGE: { label: 'Fotografie', href: 'photography.html' },
+    CAREER_PAGE: { label: 'Studium und Erfahrung', href: 'experience' },
+    PHOTO_PAGE: { label: 'Fotografie', href: 'photography' },
     PROJECTS: Object.freeze([
       { label: 'DevFlip for Salesforce: Salesforce-Orgs mit einem Tastenkürzel für die Entwicklung vorbereiten (Chrome, Firefox, Safari)', href: LINKS.devflip },
       { label: 'fluent_tts: Text-to-Speech-Plugin für Flutter', href: LINKS.fluentTts },
