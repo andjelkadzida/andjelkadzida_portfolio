@@ -14,6 +14,7 @@ public/                      The published site
   privacy.html               Privacy policy (served at /privacy)
   404.html                   Page for unknown addresses (sr/ and de/ have their own)
   _headers                   Security headers Cloudflare adds to every response
+  _redirects                 Permanent redirects from the .html addresses to the clean ones
   favicon.svg
   og-image.png               Social sharing preview
   images/photography/        Selected photography thumbnails
@@ -145,9 +146,11 @@ npx wrangler dev
 
 Then open http://localhost:8787.
 
-Write new links the same way: `experience`, `../`, `../#projects`. Cloudflare redirects
-the `.html` addresses, and Google Search Console reports each one it finds as "Page with
-redirect". `tests/pages.test.mjs` fails if a page links to one.
+Write new links the same way: `experience`, `../`, `../#projects`. `public/_redirects` sends
+the `.html` addresses to the clean ones with a permanent 301, and Google Search Console
+reports each one it finds as "Page with redirect". That is expected and needs no validation.
+`tests/pages.test.mjs` fails if a page links to an `.html` address, or if a page has no
+redirect. A new page needs a line in `_redirects` for each language.
 
 Smooth scrolling uses native browser behavior, with reduced-motion preferences
 respected by the stylesheet and scroll helpers. Fonts are served locally from
