@@ -1,0 +1,31 @@
+# Permanent (301) redirects from the .html addresses to the clean ones. Cloudflare reads this file
+# and does not serve it. Without these rules it answers with a temporary 307, which search engines
+# treat as a weaker hint about which address to index.
+# Every page needs a line in all three languages; tests/pages.test.mjs fails if one is missing.
+
+/index.html / 301
+/experience.html /experience 301
+/photography.html /photography 301
+/privacy.html /privacy 301
+/projects/devflip.html /projects/devflip 301
+/projects/fluent-tts.html /projects/fluent-tts 301
+/projects/kviz-pliz.html /projects/kviz-pliz 301
+/projects/vapp.html /projects/vapp 301
+
+/sr/index.html /sr/ 301
+/sr/experience.html /sr/experience 301
+/sr/photography.html /sr/photography 301
+/sr/privacy.html /sr/privacy 301
+/sr/projects/devflip.html /sr/projects/devflip 301
+/sr/projects/fluent-tts.html /sr/projects/fluent-tts 301
+/sr/projects/kviz-pliz.html /sr/projects/kviz-pliz 301
+/sr/projects/vapp.html /sr/projects/vapp 301
+
+/de/index.html /de/ 301
+/de/experience.html /de/experience 301
+/de/photography.html /de/photography 301
+/de/privacy.html /de/privacy 301
+/de/projects/devflip.html /de/projects/devflip 301
+/de/projects/fluent-tts.html /de/projects/fluent-tts 301
+/de/projects/kviz-pliz.html /de/projects/kviz-pliz 301
+/de/projects/vapp.html /de/projects/vapp 301
