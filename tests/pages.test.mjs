@@ -88,6 +88,12 @@ test('local links use the clean addresses, because .html ones redirect', () => {
   }
 });
 
+test('every .html address redirects permanently to its clean address', () => {
+  const rules = readFileSync(join(PUBLIC, '_redirects'), 'utf8').split('\n').filter((line) => line && !line.startsWith('#')).sort();
+  const expected = allPages().map((page) => `/${page} /${page.replace(/(?:(^|\/)index)?\.html$/, '$1')} 301`).sort();
+  assert.deepEqual(rules, expected);
+});
+
 const allPages = () => [...englishPages(), ...TRANSLATIONS.flatMap((language) => englishPages().map((page) => `${language}/${page}`))];
 const meta = (html, key) => html.match(new RegExp(`<meta (?:property|name)="${key}"\\s+content="([^"]*)">`))?.[1];
 
