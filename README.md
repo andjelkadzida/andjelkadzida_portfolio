@@ -7,6 +7,7 @@ framework, no build step. Whatever is in `public/` is what gets served.
 
 ```
 wrangler.jsonc               Cloudflare deployment settings
+www/                         Small Worker that redirects www.andjelkadzida.dev to the site
 public/                      The published site
   index.html                 Page content and structure only
   experience.html            Education and work experience (served at /experience)
@@ -195,6 +196,11 @@ deploy` on pushes to `master` and can also be started manually. Configure the
 repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for
 authentication. Production is served at https://andjelkadzida.dev and the
 `*.workers.dev` address.
+
+The workflow also deploys `www/`, a separate Worker that sends every
+`www.andjelkadzida.dev` address to the same page on `andjelkadzida.dev` with a
+permanent 301. Keeping one main address means one set of search results and
+Analytics data.
 
 Disable Cloudflare Workers Builds for this project to avoid duplicate
 deployments. To change the domain or the published folder, edit `wrangler.jsonc`.
