@@ -1,0 +1,15 @@
+{
+  // A second, tiny Worker that only answers www.andjelkadzida.dev. It is separate because
+  // public/_redirects cannot redirect one domain to another, and the site itself needs no code.
+  "name": "andjelkadzida-www",
+  "main": "redirect.js",
+  "compatibility_date": "2026-11-01",
+
+  // Cloudflare creates the DNS record and the HTTPS certificate for this address on deploy.
+  "routes": [
+    { "pattern": "www.andjelkadzida.dev", "custom_domain": true }
+  ],
+
+  "workers_dev": false,
+  "preview_urls": false
+}
