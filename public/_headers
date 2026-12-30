@@ -1,9 +1,11 @@
 # Security headers for every response. Cloudflare reads this file and does not serve it.
-# Everything is limited to 'self', except the Google hosts that Google Analytics needs. Those are
-# contacted only after a visitor accepts (js/features/analytics).
+# Everything is limited to 'self', except the hosts the two analytics tools need:
+# - Google Analytics: the Google hosts, contacted only after a visitor accepts (js/features/analytics).
+# - Cloudflare Web Analytics: static.cloudflareinsights.com. Cloudflare adds that script to the pages
+#   itself, and it reports to /cdn-cgi/rum on this domain, which connect-src 'self' covers.
 # The JSON-LD block in index.html is data, not a script the browser runs, so it is unaffected.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

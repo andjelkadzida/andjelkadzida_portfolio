@@ -69,8 +69,23 @@ test('a remembered answer is applied without asking', () => {
   }
 });
 
-test('the security policy allows the container script but no inline scripts', () => {
+test('the security policy allows the two analytics scripts but no inline scripts', () => {
   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
   const scripts = headers.match(/script-src ([^;]+)/)[1];
-  assert.equal(scripts, "'self' https://www.googletagmanager.com");
+  assert.equal(scripts, "'self' https://www.googletagmanager.com https://static.cloudflareinsights.com");
+});
+
+test('nothing stops Cloudflare Web Analytics from adding its script or reporting back', () => {
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  assert.match(headers, /connect-src 'self'/);
+  assert.doesNotMatch(headers, /no-transform/);
+});
+
+test('every privacy page describes both analytics tools', () => {
+  for (const page of ['privacy.html', 'sr/privacy.html', 'de/privacy.html']) {
+    const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
+    for (const tool of ['Google Analytics', 'Cloudflare Web Analytics']) {
+      assert.match(html, new RegExp(`<h2>${tool}`), `${page}: ${tool} has no section`);
+    }
+  }
 });
