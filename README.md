@@ -106,7 +106,14 @@ Nothing is requested from Google until a visitor accepts in the cookie banner.
 The answer is kept in `localStorage`; "Cookie settings" in the footer asks again,
 and declining stops the tag and deletes its cookies. Only `andjelkadzida.dev`
 sends data, so local copies and previews stay out of the reports. The 404 pages
-have no analytics.
+have no Google Analytics.
+
+Cloudflare Web Analytics counts page views without cookies, so it does not wait for
+the banner. There is no code for it here: it is switched on in the Cloudflare
+dashboard (Web Analytics, automatic setup), and Cloudflare adds its script to every
+page on `andjelkadzida.dev`. `public/_headers` allows that script. Do not also paste
+the snippet into the pages, and do not send `Cache-Control: no-transform`, which
+stops Cloudflare from adding it.
 
 A tag added later in Tag Manager may need its hosts in `public/_headers`, and the
 privacy pages (`privacy.html` in each language) must describe it.
@@ -211,5 +218,5 @@ deployments. To change the domain or the published folder, edit `wrangler.jsonc`
 Unknown addresses are answered with the nearest `404.html` and a 404 status
 (`not_found_handling` in `wrangler.jsonc`). `public/_headers` sets the security
 headers, including a Content Security Policy that allows the site's own files
-and the Google hosts Analytics needs: anything loaded from another domain must
-be added there first.
+and the hosts Google Analytics and Cloudflare Web Analytics need: anything loaded
+from another domain must be added there first.
